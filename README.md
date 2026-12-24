@@ -74,9 +74,11 @@ The recordings and the PDF describe the recipes as they were in v34. Those recip
 
 She works from the GitHub address, with no domain and no key. Your ElevenLabs account only answers calls that come from this site's address, so nothing secret is in the code. To turn her off, set `on:false` at the top of `dist/js/voice.js`, stamp, and publish; the read-aloud buttons then use the phone's own voice.
 
+She can run the whole app by voice: open and close pages, go to any cooking step, scroll, tap any button, fill in boxes, play the game, and make up new recipes with Sean. She won't erase, send, share or print anything; those need a real tap. The owner's name is one line, `OWNER`, at the top of the saving code in `dist/js/core.js`.
+
 Mom taps the blue scoop in the middle of the tab bar, or at the top of a recipe, and talks. Bella can open pages, read recipes and your letter out loud, move through the cooking steps, set timers, work the shopping list and look things up in the handbook. The speaker buttons ("Read method aloud" and the one beside each step) use the same voice. It's the ElevenLabs voice called Bella, the name your v34 credits for the 25 recipe recordings.
 
-She runs on two ElevenLabs assistants in your account, named "Churned: Bella, the voice helper" and "Churned: read aloud". `tools/voice-agent.json` is a full record of both: her instructions, her voice, her limits, and the 11 things she can do.
+She runs on two ElevenLabs assistants in your account, named "Churned: Bella, the voice helper" and "Churned: read aloud". `tools/voice-agent.json` is a full record of both: her instructions, her voice, her limits, and the 17 things she can do.
 
 | | Talking to Bella | Read aloud |
 | --- | --- | --- |

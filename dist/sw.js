@@ -1,7 +1,7 @@
 'use strict';
 /* Offline copy of Churned. VERSION is a fingerprint of every file below; run `node tools/stamp.mjs` after any change
    so phones that already have Churned pick up the new one. Paths are relative, so it works at a domain root or in a folder. */
-const VERSION='612be850a6d6';
+const VERSION='79f5f37b478a';
 const CACHE='churned-'+VERSION;
 const CORE=[
  'index.html','manifest.webmanifest',

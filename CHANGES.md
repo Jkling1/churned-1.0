@@ -1,3 +1,12 @@
+# What changed from v41 to v42
+
+- Bella runs the whole app by voice: any page, back and close, any cooking step by number or name, scrolling, every button, search boxes, the game. What she taps lights up. Erasing, sending, sharing and printing still need a real tap.
+- Bella and Sean can make up a recipe together. Bella asks what she's after, suggests ideas, and saves it with the full method, allergens and a note that it's an untested first try.
+- Bella takes dictation. She writes what Sean says into the batch journal, the business plan or any box, and it saves by itself.
+- Half-written notes and recipes are kept too, even if the app is closed in the middle.
+- "What's the next step?" turns the page now. She had been repeating the same step.
+- The app greets Sean by name, and so does Bella. The gift itself still says Mom.
+
 # What changed from v40 to v41
 
 - Bella is on. Mom taps the blue scoop and talks, and the read-aloud buttons use her voice. If she can't be reached, the phone's own voice reads instead.

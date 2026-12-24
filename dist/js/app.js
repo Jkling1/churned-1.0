@@ -172,6 +172,8 @@ document.addEventListener('change',async e=>{const t=e.target,rid=(/^#(?:r|cook|
  else if(t.hasAttribute('data-bfphoto')&&t.files[0]){try{BF.photos=BF.photos||[];BF.photos.push(await readPhoto(t.files[0]));render(true)}catch(err){toast('That photo couldn’t be read')}}
  else if(t.hasAttribute('data-labphoto')&&t.files[0]){try{LAB.d.photo=await readPhoto(t.files[0]);render(true)}catch(err){toast('That photo couldn’t be read')}}
  else if(t.hasAttribute('data-restorefile')&&t.files[0]){const fr=new FileReader();fr.onload=()=>{$('#restoretxt').value=fr.result;checkBackup(fr.result)};fr.readAsText(t.files[0])}});
+/* A half-written batch note or recipe is kept too, so closing the app never loses a word. */
+for(const k of ['input','change','click'])document.addEventListener(k,()=>{if(BF||LAB||S.wip)save()});
 /* Text boxes grow with what's in them, so nothing she writes is cut off. */
 const grow=t=>{t.style.height='auto';t.style.height=Math.min(900,t.scrollHeight+4)+'px'};
 document.addEventListener('input',e=>{const t=e.target;if(t.tagName==='TEXTAREA'&&t.id!=='restoretxt')grow(t);
@@ -218,7 +220,7 @@ addEventListener('pagehide',()=>{stopNarration();flush()});
  /* An iPhone only unlocks sound during a tap, so once she knows Bella, the voice library is ready before she taps. */
  if(S.prefs.bellaMet&&canTalk())setTimeout(()=>loadSDK().catch(()=>{}),1500);
  /* Ask the phone to keep her recipes. Safari considers this for Home Screen apps. */
- if(STANDALONE&&navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
+ if(!EMBED&&navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
  if('serviceWorker' in navigator&&!EMBED&&window.isSecureContext&&/^https?:$/.test(location.protocol)){try{const sw=navigator.serviceWorker;let touched=false,stale=false;addEventListener('pointerdown',()=>{touched=true},{once:true});
   /* Only this app's own offline copy (a 12-character stamp) can be showing an old version. A newer one that lands while the logo or
      the home page is up, untouched, is shown right away. It never interrupts the gift or a recipe; those get it at the next launch. */

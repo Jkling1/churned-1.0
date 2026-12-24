@@ -63,7 +63,7 @@ const SCENE={
 function sceneSVG(key,r,on=''){const f=SCENE[key]||SCENE.mixbowl;return `<svg class="scene sc-${key}" data-on="${on}" viewBox="0 0 360 226" aria-hidden="true" focusable="false">${f(r,on)}</svg>`}
 /* Which picture suits a step in any other recipe. */
 function sceneFor(s,r){const t=(s.t||'').toLowerCase(),x=(s.x||'').toLowerCase();
- if(s.prep)return 'pantry';
+ if(s.prep)return 'pantry';if(/^(swirl it|fold in the good)/.test(t))return 'tub';if(/^(flavor the cold|top it|add the flavor)/.test(t))return 'mixbowl';
  if(isBru(r)){if(/sauce/.test(t))return 'sauce';if(/vanilla|orange|peel/.test(t)&&/split|peel|zest/.test(x))return 'split';if(/ramekin|fill/.test(t))return 'fill';if(/bake/.test(t))return 'oven';if(/chill|cool/.test(t))return 'fridge';if(/sugar/.test(t))return 'sugar';if(/glass|torch/.test(t))return 'torch';if(/cherry|top|finish/.test(t))return 'btop';if(/combine/.test(t))return 'temper'}
  if(/age|chill/.test(t))return 'fridge';if(/churn/.test(t))return 'churn';if(/harden|freeze/.test(t))return 'tub';if(/cool/.test(t)&&/ice-water|ice bath/.test(x))return 'ice';
  if(/temper/.test(t))return 'temper';if(/whisk the yolks/.test(t))return 'yolks';if(/cook the custard/.test(t))return 'custard';if(/^strain/.test(t))return 'strain';

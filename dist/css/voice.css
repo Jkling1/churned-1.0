@@ -24,5 +24,7 @@ body.talking .tdock{bottom:calc(196px + var(--sb)*.62)}body.full.talking .tdock{
 @media(min-width:900px){body.full.talking .bella{left:auto;right:40px;transform:none;animation:none}}
 @media(orientation:landscape) and (max-height:560px){.nav .ask .b-orb{width:64px}.bella{bottom:calc(84px + var(--sb)*.4)}body.full.talking .bella{bottom:calc(10px + var(--sb)*.5);left:max(10px,env(safe-area-inset-left,0px));right:auto;transform:none;animation:none;width:max(300px,calc(40% - 20px))}body.full.talking .bella .b-txt p{-webkit-line-clamp:2}.g-hear{width:44px;height:44px}}
 @media(orientation:landscape) and (max-height:560px) and (max-width:760px){body.full.talking .bella{width:calc(40% - 14px)}body.full.talking .bella .b-orb{display:none}}
-@media(prefers-reduced-motion:reduce){.bella,.bella .b-orb,.ask.on .b-orb,.g-hear.on{animation:none!important}}
+/* where Bella just tapped */
+.b-tap{animation:btap .34s ease-out;outline:5px solid var(--sky)!important;outline-offset:3px}@keyframes btap{40%{transform:scale(.95)}}
+@media(prefers-reduced-motion:reduce){.b-tap,.bella,.bella .b-orb,.ask.on .b-orb,.g-hear.on{animation:none!important}}
 @media print{.bella{display:none!important}}
