@@ -1,11 +1,11 @@
 /* Bella: a powder-blue scoop sitting in the middle of the tab bar, and a small panel while she's on the line. */
-.nav{grid-template-columns:repeat(2,minmax(0,1fr)) 68px repeat(2,minmax(0,1fr))}
+.nav.with-b{grid-template-columns:repeat(2,minmax(0,1fr)) 68px repeat(2,minmax(0,1fr))}
 .nav .ask{position:relative;display:block;border-radius:34px;color:inherit}
 .nav .ask .b-orb{position:absolute;left:50%;bottom:-3px;width:78px;transform:translateX(-50%);filter:drop-shadow(0 5px 0 rgba(40,14,0,.28));transition:transform .3s var(--spring)}
 .nav .ask:active .b-orb{transform:translateX(-50%) translateY(5px) scale(.96)}.nav .ask:focus-visible{outline-color:var(--sky);outline-offset:6px;border-radius:40px}
 .b-orb{display:block}.b-orb svg{display:block;width:100%;height:auto;overflow:visible}
 .ask.on .b-orb{animation:bobble 1.500s ease-in-out infinite}@keyframes bobble{50%{transform:translateX(-50%) translateY(-5px)}}
-@media(max-width:350px){.nav{grid-template-columns:repeat(2,minmax(0,1fr)) 58px repeat(2,minmax(0,1fr))}.nav a{font-size:11px;letter-spacing:-.01em}.nav .ask .b-orb{width:68px}}
+@media(max-width:350px){.nav.with-b{grid-template-columns:repeat(2,minmax(0,1fr)) 58px repeat(2,minmax(0,1fr))}.nav a{font-size:11px;letter-spacing:-.01em}.nav .ask .b-orb{width:68px}}
 .b-hi{display:flex;align-items:center;gap:14px;margin-bottom:6px}.b-hi .b-orb{width:84px;flex:none;margin:-6px 0 0 -6px}.b-hi h2{margin:0;padding:0;font-size:36px}
 /* on the line */
 .bella{--lv:0;position:fixed;z-index:46;left:50%;transform:translateX(-50%);bottom:calc(100px + var(--sb)*.62);width:min(calc(100% - 24px),520px);display:flex;align-items:center;gap:6px;background:var(--milk);color:var(--choc);border-radius:34px;padding:10px 12px 10px 10px;box-shadow:0 0 0 3px var(--sky),0 16px 34px -10px rgba(60,22,0,.5);animation:bellaup .4s cubic-bezier(.2,1.2,.4,1)}

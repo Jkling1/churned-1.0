@@ -15,7 +15,7 @@ const lazy=[...sw.match(/const ON_DEMAND=\[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g
 for(const f of ['audio/recipes/vanilla.mp3','assets/CHURNED_Cookbook.pdf','christmas/audio/christmas-welcome.mp3'])assert(lazy.some(p=>f.startsWith(p)),f+' is not covered on demand');
 assert.equal(sw.match(/const VERSION='([^']*)'/)[1],fingerprint(),'dist/ changed: run node tools/stamp.mjs');
 const m=JSON.parse(read('manifest.webmanifest'));assert.equal(m.display,'standalone');assert.equal(m.short_name,'Churned');assert.equal(m.start_url,'./');
-const size=f=>{const b=fs.readFileSync(path.join(D,f));return b.readUInt32BE(16)+'x'+b.readUInt32BE(20)};for(const i of m.icons)assert.equal(size(i.src),i.sizes);assert.equal(size('icons/apple-touch-icon.png'),'180x180');
+const size=f=>{const b=fs.readFileSync(path.join(D,f));return b.readUInt32BE(16)+'x'+b.readUInt32BE(20)};for(const i of m.icons)assert.equal(size(i.src),i.sizes);assert.equal(size('icons/churned-icon-180.png'),'180x180');
 for(const f of ['index.html','christmas/index.html'])assert(!/(?:href|src)="\/(?!\/)/.test(read(f)),f+' uses a root path and would break in a folder');
 assert(!/https?:\/\/(?!www\.w3\.org|ilga\.gov|elevenlabs\.io|churned\.example)/.test(code+css.map(read).join('')),'nothing loads from another site');
 /* every in-app link goes somewhere */

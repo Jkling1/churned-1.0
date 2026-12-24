@@ -1,3 +1,9 @@
+# What changed from v38 to v39
+
+- Bella is coming soon. The blue scoop stays in the tab bar and says so when tapped. Nothing contacts ElevenLabs, and the read-aloud buttons use the phone's own voice.
+- The Home Screen icon is the full Churned logo on powder blue.
+- The picture for text-message previews points at the new address.
+
 # What changed from v37 to v38
 
 - The Business plan button on the home page and the Business plan card on the Business page open the planner again, the way they did in v36. In v37 they had been pointed at the game.

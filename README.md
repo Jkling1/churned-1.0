@@ -1,10 +1,10 @@
 # Churned.
 
-Mom's Christmas gift, and the creamery that comes after it. Version 38.
+Mom's Christmas gift, and the creamery that comes after it. Version 39.
 
-The app opens as a wrapped present, walks her through six gift pages, brings her to Batch No. 001 (Madagascar Vanilla Bean) one step at a time, and then opens the shop: 25 ice cream recipes, Ice Cream Brûlée, 3 flavor ideas, a recipe laboratory, menu boards, costs, a batch journal, a business plan, a board game version of that plan, and Bella, a voice helper she can talk to.
+The app opens as a wrapped present, walks her through six gift pages, brings her to Batch No. 001 (Madagascar Vanilla Bean) one step at a time, and then opens the shop: 25 ice cream recipes, Ice Cream Brûlée, 3 flavor ideas, a recipe laboratory, menu boards, costs, a batch journal, a business plan and a board game version of that plan.
 
-It is plain HTML, CSS and JavaScript. There is nothing to build and nothing for Mom to sign in to. Bella is the one part that uses an outside service, your ElevenLabs account. Everything else works without her and without the internet.
+It is plain HTML, CSS and JavaScript. There is nothing to build and nothing for Mom to sign in to. It uses no outside service, and it works without the internet once it's installed.
 
 ## Look at it on your computer
 
@@ -16,13 +16,13 @@ Then open http://127.0.0.1:8080/ in a private window, so it starts wrapped.
 
 ## Where it's live
 
-https://churntup.com/
+https://jkling1.github.io/churned-1.0/
 
-GitHub Pages serves it from the `gh-pages` branch of `Jkling1/churned-1.0`. That branch holds exactly what is in `dist`, plus a `CNAME` file with the domain. The `main` branch holds this whole project.
+GitHub Pages serves it from the `gh-pages` branch of `Jkling1/churned-1.0`. That branch holds exactly what is in `dist`. The `main` branch holds this whole project.
 
-To update it, change `dist`, run `node tools/stamp.mjs https://churntup.com/`, copy the contents of `dist` over the `gh-pages` branch, keep its `CNAME` file, and push.
+To update it, change `dist`, run `node tools/stamp.mjs https://jkling1.github.io/churned-1.0/`, copy the contents of `dist` over the `gh-pages` branch, and push.
 
-The domain is registered at GoDaddy. Its DNS there needs these records:
+churntup.com is not connected yet. It is registered at GoDaddy, and its DNS there will need these records, plus a `CNAME` file containing `churntup.com` on the `gh-pages` branch:
 
 | Type | Name | Value |
 | --- | --- | --- |
@@ -70,7 +70,9 @@ These were in the v34 ZIP and were not part of the text file this version was ma
 
 The recordings and the PDF describe the recipes as they were in v34. Those recipes have not changed. Ice Cream Brûlée is newer than both, so it has no recording and isn't in the PDF.
 
-## Bella, the voice helper
+## Bella, the voice helper (coming soon)
+
+The blue scoop is in the tab bar, and tapping it says Bella is coming soon. She doesn't talk yet. Her code is all here for a later update: set `on:true` at the top of `dist/js/voice.js`, stamp, and publish. Until then the read-aloud buttons use the phone's own voice. The rest of this section describes her when she's on.
 
 Mom taps the blue scoop in the middle of the tab bar, or at the top of a recipe, and talks. Bella can open pages, read recipes and your letter out loud, move through the cooking steps, set timers, work the shopping list and look things up in the handbook. The speaker buttons ("Read method aloud" and the one beside each step) use the same voice. It's the ElevenLabs voice called Bella, the name your v34 credits for the 25 recipe recordings.
 
