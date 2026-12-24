@@ -263,10 +263,26 @@ const RECIPES=[
  components:['Aged dark rum','Orgeat','Curaçao','Lime','Toasted almonds','Citrus curd'],
  conceptNote:'A development concept. Contains alcohol and almonds — note both when you formulate it.'},
 
-{id:'midnight',n:null,title:'Midnight Mint',coll:'reserve',accent:'#2F5446',status:'concept',
- desc:'A premium interpretation of Mint Chocolate Chip — a rich mint base paired with exceptional dark chocolate.',allergens:['Milk'],
- components:['Premium dairy','Authentic mint flavor','High-quality dark chocolate','A delicate chocolate ribbon or shard texture'],
- conceptNote:'A creative development opportunity. No alcohol required.'}
+{id:'midnight',n:null,title:'Midnight Mint',coll:'reserve',accent:'#2F5446',status:'experimental',
+ desc:'Our elevated take on mint chocolate chip. Fresh peppermint-infused French custard with two varieties of dark chocolate and delicate, melt-in-your-mouth stracciatella shards.',
+ base:'French-style custard',allergens:['Milk','Eggs'],allergenNote:'Check the chocolate’s label for soy and nuts.',
+ groups:[G('Fresh peppermint custard',[['cream',400,'g','heavy cream'],['milk',340,'g','whole milk'],['sugar',125,'g','cane sugar'],['dext',25,'g','dextrose'],['mpow',25,'g','skim milk powder'],['yolks',70,'g','egg yolks'],['leaves',30,'g','fresh peppermint leaves, washed'],['van',5,'g','vanilla extract'],['salt',1,'g','fine salt'],['mint',0.125,'tsp','pure peppermint extract',{opt:true}]]),
+  G('Double dark chocolate stracciatella',[['dark',80,'g','70% dark chocolate'],['semi',30,'g','55% dark chocolate'],['cbut',8,'g','cocoa butter']])],
+ steps:[
+  {t:'Warm the dairy',x:'Heat {cream} heavy cream and {milk} whole milk in a medium saucepan to 160°F.',temp:'160'},
+  {t:'Infuse the mint',x:'Add {leaves} washed peppermint leaves, take the pan off the heat, and cover it. Begin tasting after 5 minutes. Strain it as soon as it’s pleasantly minty. Oversteeping can bring out grassy flavors.',timer:5,timerLabel:'First taste'},
+  {t:'Whisk in the milk powder',x:'Whisk {mpow} skim milk powder, {dext} dextrose, and {salt} fine salt into the infused dairy, then reheat it.'},
+  {t:'Whisk the yolks',x:'In a separate bowl, whisk {yolks} egg yolks with {sugar} cane sugar.'},
+  {t:'Temper the yolks',x:'Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan.'},
+  {t:'Cook the custard',x:'Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.',temp:'170–175',warn:'Confirm with an instant-read thermometer — never judge an egg custard by timer alone.'},
+  {t:'Strain',x:'Strain the custard into a clean, heatproof bowl and stir in {van} vanilla extract.'},
+  {t:'Cool quickly',x:COOL,temp:'≤40'},
+  {t:'Age the base',x:'Cover and refrigerate for 8–12 hours. Taste the cold custard, and add up to {mint} peppermint extract only if it needs it.',timer:480,timerLabel:'Aging the base'},
+  {t:'Prepare the chocolate',x:'Gently melt {dark} 70% dark chocolate and {semi} 55% dark chocolate with {cbut} cocoa butter. Let it cool to 90–95°F, keeping it fluid.'},
+  {t:'Churn',x:'Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed. During the final minute, drizzle the melted chocolate in an extremely thin stream to create delicate shards.',timer:25,timerLabel:'Churning'},
+  {t:'Harden',x:'Transfer to a freezer-safe container and freeze for at least 4 hours, until firm.',timer:240,timerLabel:'Hardening'}],
+ notes:['This one is still in development and hasn’t been tested in the kitchen yet. Write down how your batch goes.','It’s a slightly larger batch than the others, so watch your machine’s max fill line and churn it in two rounds if you need to.','The cocoa butter keeps the chocolate thin, so it sets into crisp flakes that melt on your tongue.','No green coloring. Real mint custard is pale, and that’s how you know.'],
+ serve:['In a baby blue ramekin, with a small sprig of fresh mint, a curled shaving of dark chocolate and a single Filthy Black Cherry','With a gold spoon, of course']}
 ];
 
 const COLLECTIONS={

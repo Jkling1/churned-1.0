@@ -1,3 +1,8 @@
+# What changed from v40 to v41
+
+- Bella is on. Mom taps the blue scoop and talks, and the read-aloud buttons use her voice. If she can't be reached, the phone's own voice reads instead.
+- Midnight Mint is a full recipe now, not just an idea: fresh peppermint custard, two dark chocolates, 12 steps, its own drawings, and a scoop with a mint sprig and a chocolate curl.
+
 # What changed from v39 to v40
 
 - Little happy sounds when she taps: chimes for finished steps, notes that climb as she checks off ingredients, sprinkles, the shop bell, cracking glass and a cheer at the end. They are made on the phone, only start from a tap, and never play over the read-aloud voice. There is an off switch in the handbook and in the menu inside a recipe.

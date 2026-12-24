@@ -3,7 +3,7 @@ const a=loadApp(),clips=a.CHURNED_RECIPE_VOICES,file=f=>path.join(root,'dist',f)
 let have=0;for(const r of a.RECIPES){const id=r.id,page=()=>a.V.recipe(id).html;a.read().scale={};
  if(r.status==='concept'){assert(!Object.hasOwn(clips,id));assert(!page().includes('data-act="readmethod"'));continue}
  /* the brûlée was never recorded, so it always uses the phone's voice */
- if(id==='brulee'){assert(!Object.hasOwn(clips,id));a.EXTRAS.voices=true;assert(page().includes('Read method aloud')&&!page().includes('Listen to method'));a.EXTRAS.voices=false;continue}
+ if(id==='brulee'||id==='midnight'){assert(!Object.hasOwn(clips,id));a.EXTRAS.voices=true;assert(page().includes('Read method aloud')&&!page().includes('Listen to method'));a.EXTRAS.voices=false;continue}
  assert.equal(clips[id],'audio/recipes/'+id+'.mp3');if(fs.existsSync(file(clips[id]))){assert(fs.statSync(file(clips[id])).size>10000,clips[id]+' looks like a placeholder');have++}
  /* without the recordings the phone reads it; with them, only a full batch uses the clip, because the clip says full-batch amounts */
  a.EXTRAS.voices=false;assert(page().includes('Read method aloud')&&!page().includes('Listen to method'));

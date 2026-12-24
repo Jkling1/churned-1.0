@@ -224,6 +224,7 @@ function num(v){v=+v;if(v>=10)return Math.round(v).toLocaleString();const r=Math
 function fmtAmt(a,u){a=+a;
  if(u==='asneeded')return 'as needed'; if(u==='taste')return 'to taste';
  if(u==='g')return num(a)+' g'; if(u==='mL'||u==='ml')return num(a)+' mL';
+ if(u==='tsp'&&a>0&&frac(a)==='0')return 'a few drops';
  if(u==='tsp'||u==='tbsp'||u==='pinch')return frac(a)+' '+u+(u==='pinch'&&a>1.2?'es':'');
  if(u==='strip')return frac(a)+' strip'+(a>1.1?'s':'');
  if(u==='ct')return frac(a);
@@ -254,7 +255,7 @@ const yolkCount=g=>{const n=Math.round(g/18);return n<1?'':`about ${n} large`};
 
 /* ============ shopping categories ============ */
 function catOf(n){n=n.toLowerCase();
- const T=[['Eggs',/yolk|egg/],['Dairy',/cream cheese|cream|milk powder|whole milk|butter|milk\b/],['Specialty ingredients',/bourbon|rum|tequila|dextrose|coconut milk|coffee|orgeat|curaçao|bitters|luxardo/],
+ const T=[['Eggs',/yolk|egg/],['Chocolate',/cocoa butter/],['Specialty ingredients',/mint leaves/],['Dairy',/cream cheese|cream|milk powder|whole milk|butter|milk\b/],['Specialty ingredients',/bourbon|rum|tequila|dextrose|coconut milk|coffee|orgeat|curaçao|bitters|luxardo/],
  ['Mix-ins',/cookie|peanut butter cup|graham/],['Chocolate',/chocolate|cocoa|couverture/],['Nuts and seeds',/pistachio|hazelnut|pecan|walnut|peanut|almond|coconut/],
  ['Fruit',/strawberr|raspberr|blueberr|cherr|peach|lemon|lime|orange|banana/],['Extracts and flavorings',/extract|vanilla|peppermint|lavender|ginger|cinnamon|clove|paste/],['Baking ingredients',/sugar|salt|molasses|honey|maple|syrup|water/]];
  for(const [c,re] of T)if(re.test(n))return c;return 'Other'}
