@@ -67,4 +67,17 @@
 .sc-tub[data-on~="2"] .tublid{transform:none}.sc-tub[data-on~="2"] .mound{transform:translateY(34px);opacity:0}
 .scene .flakes{opacity:0}.sc-tub[data-on~="3"] .flakes{opacity:1}
 .scene .bl{transform:translateY(60px)}.scene .swirl{animation:turn .7s linear infinite;transform-origin:0 0}
+/* any recipe's counter */
+.scene .it.on{opacity:1;transform:none}
+/* something simmering: in it goes, it melts down, it gets thicker */
+.scene .sm{transform:translateY(200px)}.scene .sb{transform:translateY(-150px);opacity:0;transition:transform .7s cubic-bezier(.3,1.25,.5,1),opacity .4s}.scene .bub{opacity:0;transition:opacity .4s}
+:is(.sc-fruit,.sc-cocoa,.sc-amber,.sc-butter)[data-on~="1"] .sb{transform:none;opacity:1}
+:is(.sc-fruit,.sc-cocoa,.sc-amber,.sc-butter)[data-on~="2"] .sm{transform:translateY(134px)}:is(.sc-fruit,.sc-cocoa,.sc-amber,.sc-butter)[data-on~="2"] :is(.flame,.steam,.bub){opacity:1;transform:none}
+:is(.sc-cocoa,.sc-amber,.sc-butter)[data-on~="2"] .sb{opacity:0;transform:translateY(8px)}
+.sc-fruit[data-on~="3"] .sm{transform:translateY(152px)}.sc-fruit[data-on~="3"] .sb{opacity:0;transform:translateY(8px)}:is(.sc-cocoa,.sc-amber,.sc-butter)[data-on~="3"] .sm{transform:translateY(120px)}
+:is(.sc-cocoa,.sc-amber)[data-on~="off"] .flame{opacity:0;transform:scaleY(.2)}:is(.sc-fruit,.sc-cocoa,.sc-amber,.sc-butter) .bub circle{animation:bub 1.300s ease-in infinite}:is(.sc-fruit,.sc-cocoa,.sc-amber,.sc-butter) .bub circle:nth-child(2n){animation-delay:.5s}@keyframes bub{0%{transform:translateY(22px);opacity:0}40%{opacity:1}100%{transform:translateY(-6px);opacity:0}}
+/* bowls and blenders fill as she goes */
+.sc-mixbowl .sv{transform:translateY(172px)}.sc-mixbowl[data-on~="1"] .sv{transform:translateY(144px)}.sc-mixbowl[data-on~="2"] .sv{transform:translateY(126px)}.sc-mixbowl .spat{animation-play-state:paused}.sc-mixbowl[data-on~="1"] .spat{animation-play-state:running}
+.sc-blend .bl{transform:translateY(118px)}.sc-blend[data-on~="1"] .bl{transform:translateY(60px)}.sc-blend .swirl{opacity:0}.sc-blend[data-on~="2"] .swirl{opacity:1}
+.sc-bake .steam{opacity:0}.sc-bake[data-on~="1"] .steam{opacity:1}
 @media(prefers-reduced-motion:reduce){.scene *{animation:none!important;transition:none!important}.steam path{opacity:.9}}
