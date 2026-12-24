@@ -118,11 +118,11 @@ body.full #app{padding-bottom:0}
 
 /* Flavor tiles */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:12px}
-.tile{position:relative;border-radius:34px;overflow:hidden;color:var(--choc);height:238px;isolation:isolate;transition:transform .2s}
+.tile{position:relative;border-radius:34px;overflow:hidden;color:var(--choc);height:212px;isolation:isolate;transition:transform .2s}
 .tile:active{transform:scale(.98)}
 .tile a{position:absolute;inset:0;text-decoration:none;padding:18px 44px 0 17px;display:block;border-radius:34px}.tile a:focus-visible{outline-offset:-6px}
 .tile h3{font-size:18.5px;line-height:1.1;letter-spacing:-.015em}.tile p{font-size:14.500px;line-height:1.25;font-weight:600;margin:5px 0 0;opacity:.86;margin-right:-24px}
-.tile .scoop{position:absolute;z-index:-1;width:104%;left:9%;bottom:-54px;max-width:none}
+.tile .scoop{position:absolute;z-index:-1;width:104%;left:9%;bottom:-34px;max-width:none}
 .tile .fav{position:absolute;right:3px;top:5px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;color:var(--berry)}.tile .fav svg{width:25px;height:25px}.fav.pop svg{animation:pop .45s var(--spring)}@keyframes pop{0%{transform:scale(.5)}}
 .tile .a21{position:absolute;left:18px;bottom:16px;background:var(--choc);color:var(--cream);font:600 14px/1 var(--fd);padding:7px 11px;border-radius:14px}
 .reserve .tile.idea .fav{color:#FF9DBF}
@@ -211,3 +211,7 @@ details.acc{background:var(--card);border-radius:30px;margin:10px 0}details.acc 
  body{background:#fff;color:#000}.topbar,.nav,.tdock,.noprint,.sticky,.fav,.seg,.scrim,.toast,#sprk{display:none!important}#app{padding:0!important}.printonly{display:block}
  .r-hero .rin{padding-bottom:20px!important;min-height:0!important}.r-hero .big,.r-hero>img{display:none}.r-body{margin:0;border-radius:0}.steps li{break-inside:avoid}.hand{height:170px;border:2px solid #ccc;border-radius:20px;margin-top:10px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* the Arrange page */
+.org{list-style:none;margin:0 0 14px;padding:0}.org li{display:flex;align-items:center;gap:2px;min-height:60px;border-bottom:2px solid var(--line)}.org b{flex:1;min-width:0;font:600 18px/1.2 var(--fd);overflow-wrap:anywhere}.org .ib:disabled{opacity:.28}
+@media(max-width:350px){.tile h3{font-size:15px}.tile a{padding-left:14px;padding-right:42px}}

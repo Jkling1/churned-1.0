@@ -1,10 +1,9 @@
-/* Little happy sounds. Every one is made on the phone from plain tones, so there is nothing to download, and nothing plays until she taps.
+/* Little happy sounds. Scoops, plops, lids, crunches and swishes, all made on the phone, so there is nothing to download, and nothing plays until she taps.
    The phone's silent switch and volume are respected. Off switch: the handbook, or the menu inside a recipe. */
-const SCALE=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760,2093];
 let sndOut=null,sndAt={};
 const soundOn=()=>S.prefs.sound!==false;
 function sndReady(){if(!soundOn())return null;unlockAudio();if(!audioCtx)return null;if(!sndOut||sndOut.context!==audioCtx){const c=audioCtx.createDynamicsCompressor(),g=audioCtx.createGain();g.gain.value=.55;g.connect(c).connect(audioCtx.destination);sndOut=g}return audioCtx}
-/* a glockenspiel note */
+/* a small ring, for spoons and the shop bell */
 function ping(f,at=0,vol=.2,len=.45){const c=audioCtx,t=c.currentTime+at;[[1,1],[2.76,.22],[5.4,.07]].forEach(([m,v],i)=>{if(f*m>15000)return;const o=c.createOscillator(),g=c.createGain(),d=len/(i+1);o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*v,t+.004);g.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(g).connect(sndOut);o.start(t);o.stop(t+d+.02)})}
 /* a bubble: one tone that slides */
 function pop(a,b,at=0,vol=.2,len=.09){const c=audioCtx,t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+len);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(Math.min(.9,vol*3),t+.006);g.gain.exponentialRampToValueAtTime(.0004,t+len+.05);o.connect(g).connect(sndOut);o.start(t);o.stop(t+len+.07)}
@@ -12,32 +11,56 @@ function pop(a,b,at=0,vol=.2,len=.09){const c=audioCtx,t=c.currentTime+at,o=c.cr
 let sndNoise=null;
 function hiss(at,len,from,to,vol=.12,q=1.2){const c=audioCtx,t=c.currentTime+at;if(!sndNoise||sndNoise.sampleRate!==c.sampleRate){sndNoise=c.createBuffer(1,c.sampleRate,c.sampleRate);const d=sndNoise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
  const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=sndNoise;s.loop=true;f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+len*.2);g.gain.exponentialRampToValueAtTime(.0004,t+len);s.connect(f).connect(g).connect(sndOut);s.start(t,Math.random()*.5);s.stop(t+len+.02)}
-const run=(notes,gap,vol,len,at=0)=>notes.forEach((n,i)=>ping(n,at+i*gap,vol,len));
+const near1=(x,by=.07)=>x*(1-by+Math.random()*by*2);
+/* a scoop dragged through frozen ice cream: a low, grainy scrape that rises as the ball rolls up */
+function scrape(at=0,len=.3,vol=.3){hiss(at,len,near1(420),near1(1250),vol,.9);for(let i=0;i<7;i++)hiss(at+len*(.1+i*.12)+Math.random()*.015,.035,near1(900,.2),near1(1700,.2),vol*.55,1.6)}
+/* the ball landing: a soft thud under a plop */
+function drop(at=0,k=1,vol=.2){pop(150*k,72*k,at,vol*1.1,.1);pop(near1(290*k),near1(640*k),at+.015,vol,.1)}
+/* the lid coming off a pint */
+function lid(at=0){hiss(at,.05,700,2200,.1,1);pop(near1(230),near1(820),at+.03,.2,.055)}
+/* biting into a waffle cone */
+function crunch(at=0,n=6,vol=.34){for(let i=0;i<n;i++)hiss(at+i*.034+Math.random()*.018,.028+Math.random()*.02,near1(2300,.35),near1(1300,.3),vol*(.65+Math.random()*.35),.8)}
+/* whipped cream from the can */
+function pssht(at=0,len=.42,vol=.1){hiss(at,len,5200,3400,vol,.6);hiss(at+.03,len*.85,2600,2100,vol*.5,.7)}
+/* the paddle going round in a thick batch */
+function swish(at=0,vol=.13,len=.2){hiss(at,len,near1(260),near1(620),vol*1.7,.8);pop(near1(120),near1(150),at,vol*.35,len*.7)}
+/* a spoon against a dish: short and dull, not a bell */
+function spoon(at=0,f=1850,vol=.26){ping(near1(f,.03),at,vol,.11);ping(f*1.52,at,vol*.35,.06);hiss(at,.018,3200,4200,vol*.4,1.5)}
+/* somebody whistling while they work */
+function whistle(a,b,at=0,len=.2,vol=.09){const c=audioCtx,t=c.currentTime+at,o=c.createOscillator(),v=c.createOscillator(),d=c.createGain(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+len*.75);v.frequency.value=6.5;d.gain.setValueAtTime(0,t);d.gain.linearRampToValueAtTime(b*.012,t+len);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.035);g.gain.setValueAtTime(vol,t+len*.7);g.gain.exponentialRampToValueAtTime(.0004,t+len);v.connect(d).connect(o.frequency);o.connect(g).connect(sndOut);for(const x of [o,v]){x.start(t);x.stop(t+len+.02)}hiss(at,len,b*.95,b*1.05,vol*.18,6)}
 const SOUNDS={
- tap:()=>pop(430,720,0,.16,.05),
- open:()=>{pop(430,720,0,.14,.05);pop(620,1040,.07,.12,.05)},
+ tap:()=>pop(near1(430),near1(720),0,.16,.05),
+ open:()=>lid(),
  back:()=>pop(680,400,0,.15,.07),
- check:n=>{const f=SCALE[Math.min(SCALE.length-1,n||0)];pop(f/2,f,0,.1,.04);ping(f,.02,.34,.45)},
+ /* each ingredient lands in the bowl, a little higher as the bowl fills */
+ check:n=>{const k=1+Math.min(12,n||0)*.075;drop(0,k,.2);pop(520*k,860*k,.09,.07,.045)},
  uncheck:()=>pop(560,330,0,.14,.08),
- done:()=>run([783.99,1046.5,1318.51],.085,.2,.6),
- next:()=>{hiss(0,.2,700,2600,.05);pop(480,860,.03,.13,.07)},
- ready:()=>{run([523.25,659.25,783.99,1046.5,1318.51],.07,.18,.6);SOUNDS.sprinkle(10,.3)},
- /* sprinkles landing in a dish */
- sprinkle:(n=18,at=0)=>{for(let i=0;i<n;i++){const t=at+Math.pow(Math.random(),1.4)*.9;ping(1900+Math.random()*2600,t,.07+Math.random()*.11,.08+Math.random()*.1)}for(let i=0;i<5;i++)hiss(at+i*.11+Math.random()*.05,.06,5200,7600,.09,2.5)},
- yay:()=>{run([523.25,659.25,783.99,1046.5],.09,.2,.5);[1046.5,1318.51,1567.98].forEach(f=>ping(f,.4,.17,1.3));pop(300,900,.36,.12,.16);SOUNDS.sprinkle(22,.45)},
- /* the bell on the shop door */
- bell:()=>{for(const at of [0,.17]){ping(2093,at,.17,1.1);ping(2637,at+.012,.1,.9)}},
- unwrap:()=>{for(let i=0;i<5;i++)hiss(i*.075+Math.random()*.02,.09,1500+i*500,4200+i*400,.09,.8);run([523.25,659.25,783.99,1046.5,1318.51,1567.98],.075,.16,.7,.36)},
- stamp:()=>{pop(190,70,0,.42,.13);hiss(0,.07,900,400,.1);run([1046.5,1567.98],.09,.15,.7,.24)},
+ /* one good scoop, into the dish */
+ done:()=>{scrape(0,.27,.17);drop(.29,1.05,.14)},
+ next:()=>{swish(0,.12,.17);swish(.15,.09,.15);pop(480,860,.25,.12,.06)},
+ /* everything is on the counter: lid off, two taps of the spoon */
+ ready:()=>{lid();spoon(.2);spoon(.33,2050);SOUNDS.sprinkle(8,.45)},
+ /* sprinkles rattling into a dish: little dry ticks */
+ sprinkle:(n=18,at=0)=>{for(let i=0;i<n;i++){const t=at+Math.pow(Math.random(),1.4)*.8;hiss(t,.014+Math.random()*.012,near1(5200,.3),near1(4200,.3),.26+Math.random()*.16,2.2);if(i%2)ping(near1(2500,.3),t,.035+Math.random()*.03,.03)}},
+ /* the whole sundae: scoop, scoop, whipped cream, sprinkles, the cherry, and somebody happy about it */
+ yay:()=>{scrape(0,.23,.16);drop(.23,1,.13);scrape(.42,.23,.16);drop(.65,1.2,.13);pssht(.86,.42);SOUNDS.sprinkle(20,1.2);pop(360,1050,1.86,.22,.1);whistle(980,1480,2.08,.2);whistle(1480,1240,2.31,.34)},
+ /* the bell on the shop door, one small jingle */
+ bell:()=>{ping(1760,0,.13,.5);ping(1760*1.34,.035,.05,.35);ping(1660,.13,.09,.45);pop(220,120,.02,.1,.06)},
+ unwrap:()=>{for(let i=0;i<6;i++)hiss(i*.075+Math.random()*.02,.09,1500+i*420,4000+i*350,.09,.8);lid(.52);whistle(880,1320,.72,.18);whistle(1320,1760,.93,.26)},
+ stamp:()=>{pop(190,70,0,.42,.13);hiss(0,.07,900,400,.1);pop(300,520,.16,.1,.07)},
  plop:n=>{pop(280+(n||0)*46,620+(n||0)*80,0,.2,.1);pop(500+(n||0)*60,900+(n||0)*90,.09,.08,.05)},
- tink:n=>{ping(2350+(n||0)*330,0,.45,.2);hiss(0,.035,5000,7000,.07,2)},
- smash:()=>{hiss(0,.16,4200,7800,.16,.7);for(let i=0;i<9;i++)ping(2300+Math.random()*3200,.01+Math.random()*.32,.07,.16);run([1046.5,1318.51,1567.98],.08,.15,.7,.36)},
- /* the wheel slows down as it goes round */
- wheel:()=>{let t=0,g=.045;while(t<1.95){pop(900,640,t,.075,.02);t+=g;g*=1.105}},
+ /* the spoon on the sugar top, then through it */
+ tink:n=>{spoon(0,2150+(n||0)*260,.34);crunch(.03,2+(n||0),.26)},
+ smash:()=>{spoon(0,2300,.2);crunch(.01,11,.4);for(let i=0;i<7;i++)ping(2600+Math.random()*2600,.03+Math.random()*.3,.05,.07);scrape(.46,.2,.14);drop(.68,.95,.13)},
+ /* the crank on an old churn, slowing down as it goes round */
+ wheel:()=>{let t=0,g=.09;while(t<1.9){swish(t,.1,Math.min(.24,g*1.3));pop(320,240,t,.05,.03);t+=g;g*=1.13}},
  hop:n=>pop(330+(n%5)*38,640+(n%5)*60,0,.13,.09),
- coin:()=>{ping(1318.51,0,.22,.12);ping(1760,.075,.25,.5)},
- heart:()=>{pop(420,800,0,.16,.08);ping(1318.51,.09,.14,.5)},
- right:()=>run([1046.5,1567.98],.1,.19,.7)};
+ /* a coin in the tip jar */
+ coin:()=>{ping(2480,0,.13,.09);ping(1980,.07,.1,.1);pop(240,170,.08,.12,.05)},
+ /* two soft blobs, like a heartbeat */
+ heart:()=>{pop(300,520,0,.1,.07);pop(380,720,.12,.12,.08)},
+ right:()=>{pop(420,760,0,.16,.06);whistle(1180,1580,.09,.2,.08)},
+ crunch:()=>crunch()};
 /* A tap she can feel. Android phones have a vibration motor web pages may use. Some versions of iOS give the same little tick when a
    system switch flips, so a hidden one is flipped; where Apple doesn't allow that, nothing happens and she still hears the sound. */
 const BUZZ={tap:8,check:10,uncheck:8,done:[10,45,14],ready:[10,40,10,40,18],yay:[12,45,12,45,26],stamp:32,smash:[18,25,10,20,8],tink:10,unwrap:[8,30,8,30,16],bell:[10,120,10],plop:10,heart:12,right:[8,50,12],next:8};
