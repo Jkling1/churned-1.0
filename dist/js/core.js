@@ -68,7 +68,7 @@ const icon=(name,size=24)=>I[name].replace('width="24" height="24"',`width="${si
 
 /* ============ persistence (IndexedDB + localStorage mirror) ============ */
 /* Who the shop belongs to. The gift pages are from Jordan, so those still say Mom. */
-const OWNER='Sean';
+const OWNER='Shawn';
 const KEY='churned.state.v1';
 const OPENED='churned.christmas.2026.opened', FINISHED='churned.christmas.2026.finished';
 const DEF=()=>({v:1,onb:false,fav:[],recent:[],custom:{},batches:[],checks:{},scale:{},shop:{items:[],checked:{},srcs:{}},session:null,parked:{},timers:[],tested:[],prefs:{c:true,tip:false,notif:false,chime:false},founding:null,

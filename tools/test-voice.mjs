@@ -56,7 +56,7 @@ await say('open_page',{page:'cookbook'},/^Opened/);assert.equal(a.location.hash,
  await say('take_note',{recipe:'vanilla',changed:'And I let it steep longer.',who_enjoyed:'Jordan had three bowls',rating:5},/5 out of 5/);b=a.read().batches;assert(b.length===1&&b[0].changed==='I used two beans instead of one and a half. And I let it steep longer.'&&b[0].who==='Jordan had three bowls'&&b[0].rating===5);await say('take_note',{recipe:'vanilla'},/Ask her what/);
  await say('open_page',{page:'plan_dream'},/the part called/)}
 /* she knows the owner's name, on screen and out loud; the gift itself still says Mom */
-assert.equal(a.OWNER,'Sean');assert(a.viewFor('home').html.includes('>Sean.<')&&!a.viewFor('home').html.includes('>Mom.<'));assert(a.V.cert?true:true);assert(rec.helper.prompt.toString().includes('Call her Sean, never Mom'));
+assert.equal(a.OWNER,'Shawn');assert(a.viewFor('home').html.includes('>Shawn.<')&&!a.viewFor('home').html.includes('>Mom.<'));assert(a.V.cert?true:true);assert(rec.helper.prompt.toString().includes('Call her Shawn, never Mom'));
 /* a page inside the preview never tries to call */
 assert.equal(a.canBella(),false);
 console.log(`${lines} spoken lines are all plain words, ${tools.length} things she can do were tried ${n} ways, and no key is in the app.`);

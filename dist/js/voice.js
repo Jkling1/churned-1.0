@@ -109,7 +109,7 @@ const TOOLS={
 /* Every tool answers with a sentence, even when something goes wrong, so she can explain it. */
 let byBella=0;
 /* ---------- inventing a recipe together ---------- */
-/* Bella and Sean decide what goes in. The app supplies a base that already works and is cooked safely, puts each thing in at the
+/* Bella and Shawn decide what goes in. The app supplies a base that already works and is cooked safely, puts each thing in at the
    right moment, works out the allergens, and saves it with her other recipes as a first try. */
 const WHEN=['steep','blend_warm','stir_in_cold','fold_in','swirl','on_top'],BASES=['custard','eggless','fruit','chocolate','nut','brulee'],LIMIT={g:600,mL:400,tsp:12,tbsp:12,ct:40,pinch:6};
 const HAS=[['Wheat',/cookie|graham|flour|\bcake|brownie|biscuit|pretzel|wafer|cracker|crust|cereal|bread|crumble|granola|waffle|donut|doughnut/],['Peanuts',/peanut/],['Almonds',/almond|marzipan|amaretto|frangipane/],['Pecans',/pecan|praline/],['Walnuts',/walnut/],['Hazelnuts',/hazelnut|nutella|gianduja/],['Pistachios',/pistachio/],['Cashews',/cashew/],['Macadamias',/macadamia/],['Soy',/\bsoy|miso/],['Sesame',/sesame|tahini|halva/],['Coconut',/coconut/]];
