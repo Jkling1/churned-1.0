@@ -1,3 +1,11 @@
+# What changed from v42 to v43
+
+- Bella is the manager. She can rearrange the ice cream case, make shelves, sort and line up flavors, reorder the home page, the cookbook, the collections and menus, and put it all back when Shawn changes her mind. She can also give a rundown of what is in progress and what needs doing.
+- Shawn can do the same by hand on the new Arrange page (the menu, or Rearrange under the case). Nothing there can delete a recipe, and the arrangement is part of her backup.
+- Recipes that Bella makes up, and copies of the originals, now have the same step-by-step as the first batch: the counter, short lines to tap, and a picture for each step.
+- Flavor cards show just the name. What it is comes up when she opens it.
+- New sounds from the ice cream shop: a scoop through the tub, a pint lid, cone crunch, whipped cream, paddles churning, a spoon on the dish, somebody whistling. The plops stayed. The prize chimes are gone.
+
 # What changed from v41 to v42
 
 - Bella runs the whole app by voice: any page, back and close, any cooking step by number or name, scrolling, every button, search boxes, the game. What she taps lights up. Erasing, sending, sharing and printing still need a real tap.

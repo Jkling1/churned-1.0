@@ -12,7 +12,27 @@ const SAME={
  'Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.':VANILLA['Cook the custard'],
  'Pour the custard through a fine-mesh sieve into a clean, heatproof bowl.':{t:'Strain the custard',scene:'strain',acts:['Set a fine-mesh sieve over a clean, heatproof bowl.','Pour the custard through it.']},
  [COOL]:VANILLA['Cool quickly']};
-function friendly(s,r){const x=s.x||'';if(!x)return null;const own=!isCustom(r)&&STEPS[r.id]?.[s.t];if(own)return own;if(SAME[x])return SAME[x];if(isBru(r))return null;
+/* Recipes she copies or makes up. A step that is word for word one of ours looks exactly like ours; the ones the app writes for a
+   new recipe are split into the same short lines. Anything she wrote herself stays in her words, one sentence to a line. */
+const toks=x=>[...String(x).matchAll(/\{([^{}:]+)\}/g)].map(m=>m[1]);
+function hers(s,r){const x=s.x,have=new Set(ingList(r).map(i=>i.id)),fits=v=>v&&v.acts.every(a=>toks(a).every(k=>have.has(k)));
+ for(const o of RECIPES){const q=o.steps?.find(y=>y.x===x);if(!q)continue;const v=SCRIPTS[o.id]?.[q.t]||STEPS[o.id]?.[q.t];if(fits(v))return v}
+ const even=(t,scene,acts,o)=>{const N={fruit:3,cocoa:3,amber:3,strain:2,yolks:3,custard:2,mixbowl:2,blend:2,warm:4,steep:3,sauce:3}[scene]||1;let had=0;return {t,scene,acts,tok:acts.map((_,k)=>{const to=Math.round((k+1)/acts.length*N),l=[];while(had<to)l.push(++had);return l.join(' ')}),...o}},each=(t,f)=>t.split(/, (?=\{)| and (?=\{)/).map(f);let m;
+ if(m=/^Simmer (\{fruit\} .+?) with (\{fsugar\} sugar), stirring, until about (\{w:\d+\}) remains\.$/.exec(x))return even(s.t,'fruit',[`Put ${m[1]} and ${m[2]} in a saucepan.`,'Simmer it, stirring.',`Stop when about ${m[3]} remains.`]);
+ if(x==='Cool slightly and blend with {lemon} lemon juice.')return even('Purée the fruit','blend',['Let the fruit cool slightly.','Blend it with {lemon} lemon juice until smooth.']);
+ if(/^Warm \{milk\} whole milk with \{sugar\} granulated sugar and \{salt\} fine sea salt,? /.test(x))return even('Dissolve the sugar','warm',['Pour {milk} whole milk into a saucepan.','Add {sugar} granulated sugar and {salt} fine sea salt.','Warm it, stirring until dissolved.'],{tok:['1','2','4']});
+ if(x==='Remove from the heat and whisk in {cream} heavy cream.')return even('Add the cream','custard',['Take the pan off the heat.','Whisk in {cream} heavy cream.']);
+ if(x==='Cool, blend with the fruit purée, then whisk in {cream} heavy cream.')return even('Bring it together','mixbowl',['Let the milk cool.','Blend it with the fruit purée.','Whisk in {cream} heavy cream.']);
+ if(m=/^While the custard is warm, blend in (\{paste\} .+?) until smooth\.$/.exec(x))return even(s.t,'blend',[`Add ${m[1]} while the custard is still warm.`,'Blend until smooth.']);
+ if(m=/^While the base is still warm, blend in (.+) until smooth\.$/.exec(x))return even(s.t,'blend',[...each(m[1],y=>`Add ${y} to the warm base.`),'Blend until smooth.']);
+ if(m=/^Add (.+) to the warm pan\. Take it off the heat and cover it\. (Steep it for 15 minutes, tasting early\.) (Strain it.*)$/.exec(x)){const a=each(m[1],y=>`Add ${y} to the warm pan.`),e=sentences(m[2]+' '+m[3].replace(', then rewarm it gently','. Rewarm it gently'));return even('Let it steep','steep',[...a,'Take it off the heat and cover it.',...e],{tok:[...a.map(()=>''),'1 2','3',...e.slice(1).map(()=>'')]})}
+ if(m=/^Stir (.+) into the warm cream and milk\.$/.exec(x))return even(s.t,'mixbowl',each(m[1],y=>`Stir ${y} into the warm cream and milk.`));
+ if(m=/^Stir (.+) into the cold base(, away from any heat)?\. Taste it before you churn\.$/.exec(x))return even(s.t,'mixbowl',[...each(m[1],y=>`Stir in ${y}${m[2]||''}.`),'Taste it before you churn.']);
+ if(m=/^As soon as it’s churned, gently fold in (.+)\.$/.exec(x))return even(s.t,'mixbowl',['Start as soon as it’s churned.',...each(m[1],y=>`Gently fold in ${y}.`)]);
+ if(m=/^Layer (.+) with the ice cream as you pack it\. Swirl only once or twice\.$/.exec(x))return even(s.t,'mixbowl',['Spoon some ice cream into your chilled container.',...each(m[1],y=>`Layer in ${y} as you pack it.`),'Swirl only once or twice.']);
+ if(m=/^Finish each serving with (.+)\.$/.exec(x))return even(s.t,s.scene||'mixbowl',['Scoop or set out each serving.',...each(m[1],y=>`Top with ${y}.`)]);
+ return null}
+function friendly(s,r){const x=s.x||'';if(!x)return null;const own=!isCustom(r)&&STEPS[r.id]?.[s.t];if(own)return own;const mine=isCustom(r)&&hers(s,r);if(mine)return mine;if(SAME[x])return SAME[x];if(isBru(r))return null;
  if(x.includes(CHURN_CORE)){const [a,b]=x.split(CHURN_CORE).map(sentences),late=b.filter(y=>/final minute/i.test(y)),after=b.filter(y=>!/final minute/i.test(y)),acts=[...a,'Pour the cold base into your prepared machine. Stay below the max fill line.','Churn it, usually for 20–30 minutes.',...late,'Stop when it looks like soft serve.',...after],n=a.length;
   return {...VANILLA.Churn,acts,tok:[...a.map(()=>''),'1','2',...late.map(()=>''),'3',...after.map(()=>'')],soft:n+2+late.length}}
  if(x.endsWith(FREEZE_CORE)){const a=sentences(x.slice(0,-FREEZE_CORE.length)),usual=a.length===1&&/^Transfer to a chilled, freezer-safe container/.test(a[0]),pre=usual?[VANILLA.Harden.acts[0]]:a;return {...VANILLA.Harden,acts:[...pre,'Cover it.','Freeze at 0°F or colder for 4–6 hours, until firm.'],tok:[...pre.map((_,i)=>i?'':'1'),'2','3']}}

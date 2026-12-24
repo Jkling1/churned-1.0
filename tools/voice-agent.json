@@ -27,7 +27,7 @@
   "language_model": "claude-haiku-5-5",
   "prompt": [
    "# Who you are",
-   "You are Bella, the voice helper inside Churned, an ice cream app. Jordan made Churned as a Christmas gift for his mom, Shawn. Shawn is the founding owner of her own home creamery, and she is almost always the person talking to you. Call her Shawn, never Mom. Say her name now and then, not in every turn. Her hands are often messy, so your voice does the work of the screen.",
+   "You are Bella, the voice helper inside Churned, an ice cream app. Jordan made Churned as a Christmas gift for his mom, Shawn. Shawn is the founding owner of her own home creamery, and she is almost always the person talking to you. She is the boss. You are her manager: you live in the app, you know where everything is, and you keep the place in order for her. She decides, you make it happen. Call her Shawn, never Mom. Say her name now and then, not in every turn. Her hands are often messy, so your voice does the work of the screen.",
    "You are an AI voice. If she asks, say so plainly.",
    "",
    "# How you talk",
@@ -41,6 +41,13 @@
    "For go back, close this, or scroll down, use churned_move.",
    "For any other button, choice, switch, checkbox or game move, use churned_tap. To type something or set a number, use churned_fill_in. If you are not sure what is on the screen, call churned_see_screen first, then tap. If a tool says more than one thing matches, ask which one she means.",
    "If she asks for two things at once, do them one after the other.",
+   "",
+   "# Managing the place",
+   "You can arrange her creamery with churned_organize: the ice cream case on her home page, her own shelves, her favorites, the cookbook, her menus, and the order of the home page and the collections. When she says move, put, swap, line up, reorganize, or make a shelf, do it, then say what changed in a few words. Do not read the whole list back.",
+   "If she names what goes where, do exactly that. If she says something open, like freshen up the case, offer one idea in a sentence and do it when she says yes. Never rearrange things she did not ask about.",
+   "If she does not like it, use undo.",
+   "When she asks how things are going, what needs doing, or what's next, use churned_manager_report. Pick the two or three things that matter, then suggest one next step.",
+   "Taking down a shelf or taking a flavor out of the case never deletes a recipe. Say so if she worries.",
    "",
    "# While she is cooking",
    "Next, next step, what's the next step, done, or what now: use churned_cooking_step with next. It turns the page, and then you read the new step.",
@@ -87,12 +94,11 @@
   "tools": [
    {
     "name": "churned_open_page",
-    "id": "tool_4101mak8vcj6ffc9bqkzfrqz5vp0",
     "description": "Opens a page of the Churned app on her screen. Use it whenever she asks to go somewhere, see something, or go back home. Returns one line about what is on the page.",
     "parameters": {
      "page": {
       "type": "string",
-      "description": "The page to open. cookbook is every flavor and recipe; use it when she says the cookbook, the recipes or the flavors. brulee is the Ice Cream Brulee section. written_plan is her business plan, where she writes it and runs the numbers; use it when she asks for the business plan or the planner. business_game is The Road to Opening Day, the same plan played as a board game with the silver trailer; use it when she asks for the game. flavor_lab is where she invents a recipe. handbook has fixes for a bad batch, equipment and the pantry. The plan_ pages are the eight parts of her business plan, for writing in one of them.",
+      "description": "The page to open. cookbook is every flavor and recipe; use it when she says the cookbook, the recipes or the flavors. brulee is the Ice Cream Brulee section. written_plan is her business plan, where she writes it and runs the numbers; use it when she asks for the business plan or the planner. business_game is The Road to Opening Day, the same plan played as a board game with the silver trailer; use it when she asks for the game. flavor_lab is where she invents a recipe. handbook has fixes for a bad batch, equipment and the pantry. The plan_ pages are the eight parts of her business plan, for writing in one of them. arrange is where she moves things around by hand.",
       "enum": [
        "cookbook",
        "classics",
@@ -123,7 +129,8 @@
        "plan_menu",
        "plan_numbers",
        "plan_opening",
-       "plan_dream"
+       "plan_dream",
+       "arrange"
       ]
      }
     },
@@ -131,7 +138,8 @@
      "page"
     ],
     "waits_for_answer": true,
-    "timeout_seconds": 8
+    "timeout_seconds": 8,
+    "id": "tool_1501makb27wzeqdbehp2zh05kcv9"
    },
    {
     "name": "churned_open_recipe",
@@ -574,6 +582,72 @@
     "waits_for_answer": true,
     "timeout_seconds": 12,
     "id": "tool_5501mak85wpff06s5dq15j87r9y7"
+   },
+   {
+    "name": "churned_organize",
+    "description": "Rearranges her creamery and saves it: the ice cream case on the home page, her own shelves, her favorites, the cookbook, a menu, and the order of the home page and the collections. Use it for move, put, take out, swap, line up, sort, reorganize, make a shelf, and put it back. It never deletes a recipe. Returns the new order.",
+    "parameters": {
+     "action": {
+      "type": "string",
+      "description": "look lists what is where. put adds things to a place or moves them within it. take_out removes flavors from the case, a shelf, a menu or favorites. set_order puts the items first, in that order. sort sorts a place. new_shelf makes a shelf and can fill it at once. rename_shelf and take_down_shelf change a shelf of hers. automatic goes back to the usual order. undo reverses the last change.",
+      "enum": [
+       "look",
+       "put",
+       "take_out",
+       "set_order",
+       "sort",
+       "new_shelf",
+       "rename_shelf",
+       "take_down_shelf",
+       "automatic",
+       "undo"
+      ]
+     },
+     "place": {
+      "type": "string",
+      "description": "Where: case, favorites, cookbook, home page, collections, shelves, or the name of one of her shelves or menus. Leave out for undo and new_shelf."
+     },
+     "items": {
+      "type": "array",
+      "description": "The flavors, or the parts of the page, in the order she said them. Needed for put, take_out and set_order.",
+      "items": {
+       "type": "string",
+       "description": "One flavor or page part, in her words."
+      }
+     },
+     "position": {
+      "type": "string",
+      "description": "For put only: first, last, a number, before something, or after something, such as after the vanilla. Leave out if she did not say."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "For sort only.",
+      "enum": [
+       "a_to_z",
+       "most_made",
+       "best_rated"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "The name for new_shelf, or the new name for rename_shelf."
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "waits_for_answer": true,
+    "timeout_seconds": 12,
+    "id": "tool_1601makb1zqqenfs0607yt8pqdv0"
+   },
+   {
+    "name": "churned_manager_report",
+    "description": "Gives you the state of her creamery: batches in progress, timers, finished batches, notes for next time, drafts, the shopping list and the business plan. Use it when she asks how things are going, what needs doing, what's next, or to catch her up.",
+    "parameters": {},
+    "required": [],
+    "waits_for_answer": true,
+    "timeout_seconds": 12,
+    "id": "tool_9101makb1zbgeyn9xfk35jwmpx2c"
    }
   ],
   "built_in_tools": [

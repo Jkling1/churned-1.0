@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';import fs from 'node:fs';import path fro
 import {loadApp} from './tools/load-app.mjs';
 const D=path.join(root,'dist'),read=f=>fs.readFileSync(path.join(D,f),'utf8'),has=f=>fs.existsSync(path.join(D,f)),html=read('index.html'),sw=read('sw.js'),list=core();
 for(const f of list)assert(has(f),'installed file is missing: '+f);assert.equal(new Set(list).size,list.length);
-const css=[...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m=>m[1]),js=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);assert(css.length===8&&js.length===17);
+const css=[...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m=>m[1]),js=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);assert(css.length===8&&js.length===18);
 const fonts=css.flatMap(f=>[...read(f).matchAll(/url\((\.\.\/fonts\/[^)]+)\)/g)].map(m=>m[1].replace('../','')));
 const code=js.map(read).join('\n'),imgs=[...new Set([...code.matchAll(/pic\('([a-z]+)'\)/g)].map(m=>m[1]).concat(['storefront','tub','team','cart','uniform']))].map(x=>`img/${x}.webp`);assert(!/["(]img\//.test(code),'every photo goes through pic()');assert.deepEqual(fs.readdirSync(path.join(D,'img')).map(f=>'img/'+f).sort(),imgs.sort(),'every photo is used, and every photo used is here');
 /* the voice library loads on the first tap, so nothing in index.html names it */

@@ -78,7 +78,7 @@ She can run the whole app by voice: open and close pages, go to any cooking step
 
 Mom taps the blue scoop in the middle of the tab bar, or at the top of a recipe, and talks. Bella can open pages, read recipes and your letter out loud, move through the cooking steps, set timers, work the shopping list and look things up in the handbook. The speaker buttons ("Read method aloud" and the one beside each step) use the same voice. It's the ElevenLabs voice called Bella, the name your v34 credits for the 25 recipe recordings.
 
-She runs on two ElevenLabs assistants in your account, named "Churned: Bella, the voice helper" and "Churned: read aloud". `tools/voice-agent.json` is a full record of both: her instructions, her voice, her limits, and the 17 things she can do.
+She runs on two ElevenLabs assistants in your account, named "Churned: Bella, the voice helper" and "Churned: read aloud". `tools/voice-agent.json` is a full record of both: her instructions, her voice, her limits, and the 19 things she can do.
 
 | | Talking to Bella | Read aloud |
 | --- | --- | --- |
@@ -163,6 +163,7 @@ The voice checks talk to a stand-in for ElevenLabs (`tools/mock-voice.mjs`), so 
 | `dist/js/guide.js` | Step-by-step cooking, thermometer, timers |
 | `dist/js/steps.js` | The friendly steps and ingredient drawings for every other recipe |
 | `dist/js/sounds.js` | The little sounds, made on the phone, and taps she can feel where the phone allows it |
+| `dist/js/organize.js` | Arranging the case, shelves and page order, with undo |
 | `dist/js/pages.js` | Home, flavors, recipes, journal, laboratory, shopping, handbook |
 | `dist/js/business.js` | Business plan, menus, costs, brand book |
 | `dist/js/brulee.js` | Ice Cream Brûlée: the logo, the recipe, its steps and pictures, its page |

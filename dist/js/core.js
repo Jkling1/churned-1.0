@@ -72,7 +72,7 @@ const OWNER='Shawn';
 const KEY='churned.state.v1';
 const OPENED='churned.christmas.2026.opened', FINISHED='churned.christmas.2026.finished';
 const DEF=()=>({v:1,onb:false,fav:[],recent:[],custom:{},batches:[],checks:{},scale:{},shop:{items:[],checked:{},srcs:{}},session:null,parked:{},timers:[],tested:[],prefs:{c:true,tip:false,notif:false,chime:false},founding:null,
- gift:{page:0,opened:false,done:false},sig:null,menus:[],plan:null,game:null,prices:{},made:{}});
+ gift:{page:0,opened:false,done:false},sig:null,org:null,menus:[],plan:null,game:null,prices:{},made:{}});
 let S=DEF(), mem=false;
 const idb={db:null,
  open(){return new Promise((res,rej)=>{try{const r=indexedDB.open('churned',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{this.db=r.result;res()};r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('blocked'))}catch(e){rej(e)}})},
@@ -85,7 +85,7 @@ const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
 const christmasOver=()=>Date.now()>=new Date(2026,11,26).getTime();
 function migrate(o,over=christmasOver()){const d=DEF();if(!o||typeof o!=='object')return d;const had=!!o.gift;
  const m=Object.assign(d,o);m.shop=Object.assign(DEF().shop,o.shop||{});m.prefs=Object.assign(DEF().prefs,o.prefs||{});m.gift=Object.assign(DEF().gift,o.gift||{});
- m.parked=obj(o.parked);m.prices=obj(o.prices);m.made=obj(o.made);m.menus=Array.isArray(o.menus)?o.menus:[];m.plan=o.plan&&typeof o.plan==='object'?o.plan:null;m.game=cleanGame(o.game);
+ m.parked=obj(o.parked);m.prices=obj(o.prices);m.made=obj(o.made);m.menus=Array.isArray(o.menus)?o.menus:[];m.plan=o.plan&&typeof o.plan==='object'?o.plan:null;m.game=cleanGame(o.game);m.org=cleanOrg(o.org);
  if(!had&&(flag(OPENED)||flag(FINISHED)||(o.onb&&over))){m.gift.opened=true;m.gift.done=flag(FINISHED)||(m.batches||[]).length>0}
  m.v=1;return m}
 async function load(){
