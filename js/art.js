@@ -66,7 +66,7 @@ const LOOK={
  gingerbread:['#CC8A4F','#AC6931',['speck','#5E2D0F',26],['crumb','#8A4B1E',5]],
  gilded:['#E0A34E','#C28432',['zest','#F27C1D',7],['berry','#7E1530',3]],
  polynesian:['#FFD08A','#F1AE58',['nut','#A8662C',6],['zest','#8FC24A',6]],
- midnight:['#8CCBB0','#69B093',['shard','#2D1407',15]]
+ midnight:['#BFE6D3','#93CDB2',['shard','#2D1407',13],['chip','#7A4426',7]]
 };
 /* A brûlée, built in or made from its base in the lab. It gets a ramekin wherever a flavor gets a scoop. */
 const BRU_BASE='Brûlée custard',isBru=r=>!!r&&r.base===BRU_BASE;
@@ -80,12 +80,16 @@ const tintOf=r=>mix(lookOf(r)[0],'#FFFFFF',lum(lookOf(r)[0])<.5?.66:lum(lookOf(r
 const GROUND={sky:'#A2DAFD',ice:'#CDEBFE',pink:'#FFC4D7',cream:'#FFF6E6',waf:'#F8DDB4'};
 const ON={vanilla:'sky',chocolate:'pink',strawberry:'ice',mint:'cream',cookies:'sky',pistachio:'pink',hazelnut:'ice',espresso:'cream',caramel:'sky',stracciatella:'pink',cherry:'ice',raspberry:'sky',blueberry:'pink',lemon:'sky',peach:'ice',pecan:'cream',maple:'sky',pbcup:'pink',coconut:'waf',lavender:'cream',orange:'ice',banana:'pink',gilded:'cream',keylime:'sky',scarlet:'ice',gingerbread:'sky',polynesian:'ice',midnight:'pink'};
 const groundOf=r=>isBru(r)?GROUND.cream:GROUND[ON[r.id]]||(lum(lookOf(r)[0])>.78?GROUND.sky:lookOf(r)[0].toUpperCase()==='#A2DAFD'||/^#(b9d9ec|a2dafd)$/i.test(lookOf(r)[0])?GROUND.pink:GROUND.ice);
+/* Midnight Mint wears a sprig of mint and a curl of dark chocolate. */
+const MINTLEAF=(x,y,a,s=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0C-17-8-21-28-13-42-9-47-4-51 0-56 4-51 9-47 13-42 21-28 17-8 0 0Z" fill="#4FA777"/><path d="M0 0C17-8 21-28 13-42 9-47 4-51 0-56Z" fill="#37865B"/><path d="M0-4V-46M0-16l-8-7M0-16l8-7M0-29l-7-6M0-29l7-6" fill="none" stroke="#A8E0C0" stroke-width="2.600" stroke-linecap="round"/></g>`;
+const TOPPER={midnight:`<g transform="translate(196 78)"><path d="M-6 4C22 26 58 10 58-22 58-38 48-50 36-54 46-34 34-10 8-10-2-10-12-4-6 4Z" fill="#2D1407"/><path d="M4 0C26 10 48-2 50-24" fill="none" stroke="#7A4426" stroke-width="5" stroke-linecap="round"/>${MINTLEAF(0,2,-62,1.050)}${MINTLEAF(2,0,8,1.150)}<circle r="6" cx="1" cy="1" fill="#A8E0C0"/></g>`};
+const cherryOf=r=>r?.id==='midnight'?CHERRY.replace('#D81E5B','#5A1236').replace('#A81345','#360820'):CHERRY;
 /* The scoop itself, in the logo's own 275 x 213 box. */
 function scoopG(r,o={}){
  if(isBru(r))return bruInScoop(r);
  const [base,shade,...layers]=lookOf(r),id=aid('c');
  if(o.ghost)return `<g class="ghost"><path d="${SCOOP}" fill="${mix(base,'#FFFFFF',.55)}" fill-opacity=".5" stroke="${shade}" stroke-width="5" stroke-dasharray="14 11" stroke-linecap="round"/></g>`;
- return `<clipPath id="${id}"><path d="${SCOOP}"/></clipPath><path d="${SCOOP}" fill="${base}"/><g clip-path="url(#${id})">${layers.map(([k,c,n,c2],i)=>`<g fill="${c}">${LAYER[k](r.id+k+i,c,n,c2)}</g>`).join('')}<path d="M275-10V230H190C262 196 262 60 214-10Z" fill="${shade}" opacity=".55"/></g><path d="${SHINE}" fill="#fff" fill-opacity="${lum(base)<.5?.72:.95}"/>`;
+ return `<clipPath id="${id}"><path d="${SCOOP}"/></clipPath><path d="${SCOOP}" fill="${base}"/><g clip-path="url(#${id})">${layers.map(([k,c,n,c2],i)=>`<g fill="${c}">${LAYER[k](r.id+k+i,c,n,c2)}</g>`).join('')}<path d="M275-10V230H190C262 196 262 60 214-10Z" fill="${shade}" opacity=".55"/></g><path d="${SHINE}" fill="#fff" fill-opacity="${lum(base)<.5?.72:.95}"/>${TOPPER[r.id]||''}`;
 }
 const CHERRY=`<g transform="scale(1.250)"><path d="M4-22C2-46 12-62 30-72" fill="none" stroke="#562302" stroke-width="7" stroke-linecap="round"/><path d="M2-21C14-31 33-22 30-2 28 16 12 27 0 21-12 27-28 16-30-2-33-22-12-31 2-21Z" fill="#D81E5B"/><path d="M30-2C28 16 12 27 0 21 12 14 18-2 14-22 24-22 31-14 30-2Z" fill="#A81345"/><path d="M-18-3q1-9 9-11" fill="none" stroke="#fff" stroke-width="5.500" stroke-linecap="round"/></g>`;
 function scoop(r,o={}){
@@ -95,13 +99,13 @@ function scoop(r,o={}){
 function coneSVG(r,o={}){
  if(isBru(r))return bruRam(r,o);
  const ch=o.cherry;
- return `<svg class="cone ${o.cls||''}" viewBox="${ch?'-10 -108 295 518':'-10 -8 295 418'}" aria-hidden="true" focusable="false"><path d="${CONE}" fill="var(--waffle)"/><g class="cone-scoop">${r?scoopG(r,o):`<path d="${SCOOP}" fill="var(--pink)"/><path d="${SHINE}" fill="#fff"/>`}</g>${ch?`<g class="cone-cherry" transform="translate(139 -8)">${CHERRY}</g>`:''}</svg>`;
+ return `<svg class="cone ${o.cls||''}" viewBox="${ch?'-10 -108 295 518':'-10 -8 295 418'}" aria-hidden="true" focusable="false"><path d="${CONE}" fill="var(--waffle)"/><g class="cone-scoop">${r?scoopG(r,o):`<path d="${SCOOP}" fill="var(--pink)"/><path d="${SHINE}" fill="#fff"/>`}</g>${ch?`<g class="cone-cherry" transform="translate(139 -8)">${cherryOf(r)}</g>`:''}</svg>`;
 }
 /* The baby-blue ramekin, flat like the rest of the brand. */
 function ramekinG(){return `<path d="M-14 0H290L262 142C258 160 246 170 228 170H48C30 170 18 160 14 142Z" fill="#8CCDF5"/><path d="M290 0 262 142C258 160 246 170 228 170H176C214 150 230 70 232 0Z" fill="#6FB8E4"/><path d="M26 40l12 100M66 40l8 104M108 40l4 106M150 40v106M190 40l-5 104M230 40l-9 102" stroke="#6FB8E4" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M-12-14H288a13 13 0 0 1 0 38H-12a13 13 0 0 1 0-38Z" fill="#B9E3FD"/>`}
 function ramekin(r,o={}){
  if(isBru(r))return bruRam(r,o);
- return `<svg class="ramekin ${o.cls||''}" viewBox="${o.cherry!==false?'-34 -108 344 490':'-34 -10 344 392'}" aria-hidden="true" focusable="false"><ellipse cx="138" cy="372" rx="128" ry="9" fill="#562302" opacity=".12"/><g class="rk-scoop">${scoopG(r)}</g><g transform="translate(0 200)">${ramekinG()}</g>${o.cherry!==false?`<g class="rk-cherry" transform="translate(139 -6)">${CHERRY}</g>`:''}</svg>`;
+ return `<svg class="ramekin ${o.cls||''}" viewBox="${o.cherry!==false?'-34 -108 344 490':'-34 -10 344 392'}" aria-hidden="true" focusable="false"><ellipse cx="138" cy="372" rx="128" ry="9" fill="#562302" opacity=".12"/><g class="rk-scoop">${scoopG(r)}</g><g transform="translate(0 200)">${ramekinG()}</g>${o.cherry!==false?`<g class="rk-cherry" transform="translate(139 -6)">${cherryOf(r)}</g>`:''}</svg>`;
 }
 /* Sprinkles, straight off the Congratulations card. */
 const SPR=['#FD7EAA','#FDF2DE','#6FC1F2','#562302','#F63A6D'];

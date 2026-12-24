@@ -4,7 +4,7 @@
    There is no secret key in here. Both only answer when Churned is opened from its own web address, and both have a daily limit.
    Nothing plays and nothing listens until somebody taps. */
 /* on:false means coming soon: the scoop stays in the tab bar and says so, nothing calls ElevenLabs, and the phone's own voice reads aloud. Set it to true to bring her in. */
-const BELLA={on:false,helper:'agent_9701majv45xnemdt4hdf4hyvfsje',reader:'agent_6601majv472vf22avam8qvkyhwbe',socket:'wss://api.elevenlabs.io/v1/convai/conversation?agent_id=',sdk:'voice/elevenlabs.js',resample:'voice/resample.js'};
+const BELLA={on:true,helper:'agent_9701majv45xnemdt4hdf4hyvfsje',reader:'agent_6601majv472vf22avam8qvkyhwbe',socket:'wss://api.elevenlabs.io/v1/convai/conversation?agent_id=',sdk:'voice/elevenlabs.js',resample:'voice/resample.js'};
 I.mic=ic('<rect x="9" y="2.800" width="6" height="11.200" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.200"/>');
 I.micoff=ic('<path d="M9 9.500V5.800a3 3 0 0 1 6 0V12M5.500 11.500a6.500 6.500 0 0 0 10.800 4.900M18.500 11.500c0 .800-.150 1.600-.420 2.300M12 18v3.200M4 3l16 18"/>');
 
