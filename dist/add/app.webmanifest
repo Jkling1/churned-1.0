@@ -1,0 +1,29 @@
+{
+ "name": "Churned.",
+ "short_name": "Churned",
+ "description": "Your kitchen. Your creamery. Endless possibilities.",
+ "start_url": "../",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#A2DAFD",
+ "theme_color": "#A2DAFD",
+ "icons": [
+  {
+   "src": "../icons/cone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "../icons/cone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "../icons/cone-mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

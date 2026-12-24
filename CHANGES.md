@@ -1,7 +1,7 @@
 # What changed from v38 to v39
 
 - Bella is coming soon. The blue scoop stays in the tab bar and says so when tapped. Nothing contacts ElevenLabs, and the read-aloud buttons use the phone's own voice.
-- The Home Screen icon is a larger cherry-topped cone on powder blue, with no words.
+- The Home Screen icon is a larger cherry-topped cone on powder blue, with no words. The add page (add/) always shows the newest icon, because it is never kept offline.
 - The picture for text-message previews points at the new address.
 
 # What changed from v37 to v38
