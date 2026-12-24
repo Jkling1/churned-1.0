@@ -1,0 +1,76 @@
+/* Ice Cream Brûlée: the glass that cracks, its section, and the extra kitchen scenes. */
+.bru,.bru-logo{display:block;width:100%;height:auto;overflow:visible}
+
+/* The glass. Three taps: a first crack, a web, then it gives. */
+.cr{display:block;width:100%;border-radius:44px}.cr svg{display:block;width:100%;height:auto;overflow:visible}
+.cr .ln{opacity:0;stroke-dasharray:100;stroke-dashoffset:100}.cr .shards{opacity:0}.cr .sd{transition:transform .55s cubic-bezier(.3,1.7,.5,1) .1s}
+.cr[data-n="1"] .l1,.cr[data-n="2"] .ln{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .18s .1s}
+.cr[data-n="3"] .shards{opacity:1;transition:opacity 0s .1s}.cr[data-n="3"] .whole{opacity:0;transition:opacity 0s .1s}
+.cr[data-n="3"] .sd1{transform:translate(-3px,1px) rotate(-.4deg)}.cr[data-n="3"] .sd2{transform:translate(-5px,-1px)}.cr[data-n="3"] .sd3{transform:translate(-2px,-4px) rotate(.5deg)}
+.cr[data-n="3"] .sd4{transform:translate(2px,-4px)}.cr[data-n="3"] .sd5{transform:translate(6px,4px) rotate(.4deg)}.cr[data-n="3"] .sd6{transform:translate(5px,7px) rotate(-.6deg)}
+.cr .spoon{opacity:0}.cr.hit .spoon{animation:sptap .52s both}.cr.hit svg{animation:thud .36s .1s}
+@keyframes sptap{0%{opacity:0;transform:translate(-60px,-110px)}16%{opacity:1}24%{opacity:1;transform:none}42%{opacity:1;transform:translate(-16px,-34px)}100%{opacity:0;transform:translate(-60px,-110px)}}
+@keyframes thud{30%{transform:translateY(1.4%)}62%{transform:translateY(-.6%)}}
+.cr:not([data-n="3"]):active svg{transform:scale(.988)}
+
+/* The section */
+.bh{background:#FEF8E6;color:var(--choc)}.bh .topbar{background:none;position:relative}
+.bh .flr{display:none}.bh-in{max-width:min(540px,62vh);margin:0 auto;padding:0 18px;text-align:center}.bh-word{display:block;width:88%;height:auto;margin:-3% auto 0}
+.bh-say{font:600 24px/1.2 var(--fd);margin:20px 0 0}
+.bh-go{background:#FEF8E6;text-align:center;padding:10px 24px 82px}.bh-go p{font-size:19px;font-weight:600;line-height:1.42;max-width:22em;margin:0 auto 20px;text-wrap:balance}.bh-go .row{justify-content:center}
+.b-two{background:var(--sky);border-radius:44px 44px 0 0;margin-top:-44px;padding:42px 0 90px;text-align:center;position:relative}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;max-width:480px;margin:20px auto 22px}.w-top{grid-column:1/-1;display:block;width:100%;height:auto;overflow:visible}
+.way{position:relative;background:var(--milk);border-radius:36px;padding:20px 10px 20px;text-decoration:none;font-weight:600;line-height:1.25;transition:transform .16s}.way:active{transform:scale(.975)}.way b{display:block;font:600 25px/1.1 var(--fd);margin-bottom:5px}.way>span:last-child{display:block;font-size:16px}
+.w-p{display:grid;place-items:center;height:clamp(150px,42vw,200px);margin-bottom:14px}.w-p .cone{height:clamp(150px,42vw,200px);width:auto}.w-p .bru{width:94%}
+.b-two .lead{font-weight:600;max-width:25em;margin:0 auto;text-wrap:balance}
+.b-dish{background:var(--blush);border-radius:44px 44px 0 0;margin-top:-44px;padding:42px 0 60px;position:relative}.b-dish .t1{text-align:center}
+.lay{list-style:none;padding:0;margin:26px auto 0;max-width:600px;display:grid;gap:16px}.lay li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.150fr);gap:18px;align-items:center;font-weight:600;line-height:1.35}.lay b{display:block;font:600 22px/1.12 var(--fd);margin-bottom:5px}.l-p{display:grid;place-items:center}.l-p svg{display:block;width:100%;height:auto;overflow:visible}
+.b-shop{padding-top:46px}.b-shop .t2{margin-bottom:16px}.b-shop button.doorc{text-align:left}.b-shop .doorc p{max-width:9.500em}
+@media(max-width:759px){.b-shop .doorc:last-child{grid-column:1/-1;min-height:160px}.b-shop .doorc:last-child .art{width:206px;right:10px;bottom:-34px}}
+@media(max-width:359px){.b-shop .doorc{min-height:236px}}
+@media(min-width:760px){.b-shop .doors{grid-template-columns:repeat(3,minmax(0,1fr))}.bh-in{padding-top:6px}.bh-go p{font-size:21px}.w-p,.w-p .cone{height:230px}.ways{max-width:620px}.lay b{font-size:27px}.lay{font-size:18px;gap:22px}}
+/* On the home page, the recipe page and the brand book */
+.b-card{display:grid;gap:18px;background:#FFFCF3;border-radius:40px;padding:34px 24px 24px;text-decoration:none;text-align:center;justify-items:center;overflow:hidden}.b-card .bru-logo{width:min(100%,430px)}.b-t{display:grid;gap:14px;justify-items:center}.b-t b{font:600 21px/1.2 var(--fd);text-wrap:balance}
+@media(min-width:760px){.b-card{grid-template-columns:minmax(0,1.200fr) minmax(0,1fr);align-items:center;text-align:left;padding:44px 48px}.b-t{justify-items:start;gap:20px}.b-t b{font-size:32px;line-height:1.08}}
+.r-hero .big.big-b{right:12px;bottom:58px;width:min(64vw,400px,72vh)}.r-hero.hb .rin{padding-bottom:244px}
+.tile.tb .scoop{width:90%;left:7%;bottom:14px}@media(max-width:599px){.tile.tb:last-child:nth-child(odd) .scoop{width:52%;left:auto;right:5%;bottom:20px}}.costhero.cb .scoop{width:40%;right:10px;bottom:22px}.costhero.cb p{max-width:54%}
+.band-brulee .trio .scoop:nth-child(1){right:36px;bottom:20px;width:80%}
+.b-link{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:30px;padding:14px 18px 14px 14px;margin:16px 0;text-decoration:none;font-weight:600;line-height:1.3}.b-link .bru{width:92px;flex:none}.b-link b{display:block;font:600 19px/1.15 var(--fd);margin-bottom:3px}.b-link>svg:last-child{margin-left:auto;flex:none}
+#labscoop .bru-r{margin-top:-62px}.today .bru-r{transform:translateY(-17%)}.trs.one{left:auto;right:12px;bottom:14px;width:70%}
+.b-lg div{padding:26px 14px}.b-lg .bru-logo{width:min(94%,300px)}
+/* The last step of a brûlée */
+.brf .fin-pic{width:min(100%,58vh,560px)}.brf .cr{width:92%;margin-left:-3%}.fin-jug{position:absolute;right:-2%;bottom:-5%;width:25%;height:auto;overflow:visible}.brf .g-h{font-size:clamp(46px,13vw,92px);margin-top:58px}.brf .fin-ram{animation:none}
+
+/* ---------- kitchen scenes ---------- */
+.scene .rb,.scene .jug,.scene .peel,.scene .bare,.scene .knob,.scene .dial text,.scene .rams,.scene .rc,.scene .mat,.scene .glow,.scene .probe,.scene .dew,.scene .grit,.scene .gleam,.scene .dab,.scene .tch,.scene .tra,.scene .bub,.scene .bst,.scene .bath{transition:transform .7s cubic-bezier(.3,1.25,.5,1),opacity .4s}
+[data-on~="zest"] .it-zest,[data-on~="rasp"] .it-rasp,[data-on~="rsugar"] .it-rsugar,[data-on~="rlemon"] .it-rlemon,[data-on~="turb"] .it-turb,[data-on~="cherry"] .it-cherry,[data-on~="berry"] .it-berry{opacity:1;transform:none}
+/* sauce */
+.sc-sauce .rb{transform:translateY(-130px);opacity:0}.sc-sauce[data-on~="1"] .rb{transform:none;opacity:1}.sc-sauce .sl{transform:translateY(200px)}.sc-sauce .bub{opacity:0}
+.sc-sauce[data-on~="2"] .sl{transform:translateY(136px)}.sc-sauce[data-on~="2"] .rb{transform:translateY(74px) scaleY(.6)}.sc-sauce[data-on~="2"] .flame,.sc-sauce[data-on~="2"] .steam{opacity:1;transform:none}.sc-sauce[data-on~="2"] .bub{opacity:1;animation:bub 1s ease-in-out infinite alternate}@keyframes bub{to{transform:translateY(-6px)}}
+.sc-sauce[data-on~="3"] .rb{opacity:0}.sc-sauce .jug,.sc-btop .jug{transform:translateX(90px);opacity:0}.sc-sauce[data-on~="4"] .jug,.sc-btop[data-on~="3"] .jug{transform:none;opacity:1}
+.sc-sauce[data-on~="4"][data-on] .flame,.sc-sauce[data-on~="4"][data-on] .steam,.sc-sauce[data-on~="4"][data-on] .bub{opacity:0}.sc-sauce[data-on~="4"][data-on] .sl{transform:translateY(172px)}
+/* orange */
+.scene .peel{transform:translate(150px,-8px) scale(.4);opacity:0}.scene .bare{opacity:0}.sc-split[data-on~="4"] .peel{transform:none;opacity:1}.sc-split[data-on~="4"] .bare{opacity:1}
+.scene .knob{transform:rotate(-130deg)}.scene .dial text{opacity:.4}.sc-steep[data-on~="o"] .knob{transform:none}.sc-steep[data-on~="o"] .dial text{opacity:1}
+/* everything into the bowl */
+.sc-temper[data-on~="all"] .ladle{transform:translate(70px,-60px);opacity:0}.sc-temper[data-on~="all"][data-on][data-on] .tb{transform:translateY(108px)}
+/* ramekins and water */
+.sc-fill .rams{transform:translateY(-130px);opacity:0}.sc-fill .mat{opacity:0}.sc-fill[data-on~="1"] .rams{transform:none;opacity:1}.sc-fill[data-on~="1"] .mat{opacity:1}
+.sc-fill .rc{transform:scale(.05);opacity:0}.sc-fill[data-on~="2"] .rc{transform:none;opacity:1}.scene .wat{transform:translateY(60px);transition:transform 1.500s cubic-bezier(.35,.9,.4,1)}.sc-fill[data-on~="3"] .wat{transform:none}
+.scene .pourf path,.scene .pourw path{stroke-dasharray:190;stroke-dashoffset:190}.sc-fill.hit-2 .pourf,.sc-fill.hit-3 .pourw{animation:pourfade 1.2s both}.sc-fill.hit-2 .pourf path,.sc-fill.hit-3 .pourw path{animation:pourlong 1.2s both}@keyframes pourlong{0%{stroke-dashoffset:190}35%,60%{stroke-dashoffset:0}100%{stroke-dashoffset:-190}}
+/* oven */
+.scene .glow{opacity:.16}.sc-oven[data-on~="1"] .glow{opacity:.92}.sc-oven[data-on~="1"] .steam{opacity:.9}.sc-oven[data-on~="2"] .jig{animation:jig .42s ease-in-out infinite}@keyframes jig{0%,100%{transform:translateX(-1.600px)}50%{transform:translateX(1.600px)}}
+.sc-oven .probe{transform:translateY(-64px);opacity:0}.sc-oven[data-on~="3"] .probe{transform:none;opacity:1}.sc-oven[data-on~="3"] .jig{animation:none}.sc-oven[data-on~="3"] .steam{opacity:0}
+/* foam, then cooling */
+.scene .foam{opacity:0;transition:opacity .5s .5s}.sc-strain[data-on~="2"] .foam{opacity:.95}.sc-strain[data-on~="3"] .foam{opacity:0;transition-delay:0s}
+.sc-fridge .inr{transform:translate(-128px,40px)}.sc-fridge[data-on~="1"] .inr{transform:none}
+.sc-fridge[data-on~="a"] .bath,.sc-fridge[data-on~="1"] .bath{transform:translateX(-70px);opacity:0}.sc-fridge[data-on~="b"] .bst,.sc-fridge[data-on~="1"] .bst{opacity:0}
+/* sugar, then the torch */
+.sc-sugar[data-on~="1"] .dew{opacity:0}.sc-sugar[data-on~="1"] .dab{transform:translateY(-60px);opacity:0}.sc-sugar.hit-1 .dab{animation:dab 1.1s both}@keyframes dab{0%{transform:none;opacity:1}25%{transform:translate(-26px,48px)}45%{transform:translate(0,18px)}65%{transform:translate(26px,48px);opacity:1}100%{transform:translateY(-60px);opacity:0}}
+.sc-sugar .grit{transform:translateY(-190px);opacity:0}.sc-sugar[data-on~="2"] .grit{transform:none;opacity:1}
+.sc-torch[data-on~="1"] .grit{opacity:0;transition-delay:1.500s}.scene .melt{transform:translateX(-500px);transition:transform 1.900s linear .15s}.sc-torch[data-on~="1"] .melt{transform:none}.scene .gleam{opacity:0}.sc-torch[data-on~="1"][data-on~="2"] .gleam{opacity:1}
+.scene .tfl{opacity:0}.sc-torch.hit-1 .torchy{animation:sweep 2.200s ease-in-out both}.sc-torch.hit-1 .tfl{animation:tfl 2.200s linear both}
+@keyframes sweep{0%{transform:translate(-206px,24px)}45%{transform:translate(-116px,42px)}88%{transform:translate(-28px,26px)}100%{transform:none}}@keyframes tfl{0%,86%{opacity:1}90%,100%{opacity:0}}
+.scene .tapper{opacity:0}.sc-torch.hit-2 .tapper{animation:tapper 1s both}@keyframes tapper{0%{opacity:0;transform:translate(-16px,-34px)}20%,30%{opacity:1;transform:none}45%{opacity:1;transform:translate(-8px,-18px)}60%,72%{opacity:1;transform:none}100%{opacity:0;transform:translate(-16px,-34px)}}
+/* cherry and raspberry */
+.sc-btop .tch,.sc-btop .tra{transform:translateY(-150px);opacity:0}.sc-btop[data-on~="1"] .tch{transform:translateY(-66px);opacity:1}.sc-btop[data-on~="1"] .tra{transform:translateY(-84px);opacity:1}.sc-btop[data-on~="2"][data-on] .tch,.sc-btop[data-on~="2"][data-on] .tra{transform:none;opacity:1}

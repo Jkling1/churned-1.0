@@ -1,0 +1,3676 @@
+{
+ "RECIPES": [
+  {
+   "id": "vanilla",
+   "n": 1,
+   "title": "Madagascar Vanilla Bean",
+   "coll": "classics",
+   "accent": "#F3E3BF",
+   "designation": "The Inaugural Batch · Batch No. 001",
+   "desc": "An extraordinary expression of simplicity. A silky French-style custard infused with genuine Madagascar Bourbon vanilla.",
+   "base": "French-style custard",
+   "allergens": [
+    "Milk",
+    "Eggs"
+   ],
+   "extra": [
+    "knife"
+   ],
+   "groups": [
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 400,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 300,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 140,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 90,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      }
+     ]
+    },
+    {
+     "name": "Vanilla",
+     "items": [
+      {
+       "id": "bean",
+       "amt": 1.5,
+       "unit": "ct",
+       "name": "Madagascar Bourbon vanilla beans"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Prepare the vanilla",
+     "x": "Split {bean} vanilla beans lengthwise and scrape out the seeds with the back of a knife. Keep the pods — they go in too."
+    },
+    {
+     "t": "Warm the dairy",
+     "x": "Combine {cream} heavy cream, {milk} whole milk, and the vanilla seeds and pods in a medium saucepan. Heat gently until steaming, about 150–160°F.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Infuse the vanilla",
+     "x": "Take the pan off the heat, cover, and let the vanilla infuse for 20 minutes. Rewarm gently to 150–160°F before tempering.",
+     "timer": 20,
+     "timerLabel": "Vanilla infusion"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar and {salt} fine sea salt until smooth."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Remove the vanilla pods, then strain the custard through a fine-mesh sieve. The tiny black seeds will pass through — that’s the point."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "This is the benchmark recipe for Churned. Made with pure Madagascar vanilla beans only — no extract.",
+    "Record the actual finished yield and texture — this is the batch every other flavor is measured against.",
+    "This master formulation takes priority over earlier cookbook drafts."
+   ],
+   "serve": [
+    "A classic scoop in a chilled ramekin",
+    "Affogato with a double espresso poured over at the table",
+    "The base for any sundae"
+   ]
+  },
+  {
+   "id": "chocolate",
+   "n": 2,
+   "title": "Dark Chocolate",
+   "coll": "classics",
+   "accent": "#6B4433",
+   "desc": "Deep, rich cocoa with an exceptionally smooth chocolate finish.",
+   "base": "Chocolate custard",
+   "allergens": [
+    "Milk",
+    "Eggs"
+   ],
+   "allergenNote": "Check chocolate packaging for additional allergens.",
+   "groups": [
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 350,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 350,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 145,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 72,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      }
+     ]
+    },
+    {
+     "name": "Chocolate",
+     "items": [
+      {
+       "id": "cocoa",
+       "amt": 35,
+       "unit": "g",
+       "name": "Dutch-process cocoa powder"
+      },
+      {
+       "id": "choc",
+       "amt": 90,
+       "unit": "g",
+       "name": "70% dark chocolate, chopped"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Bloom the cocoa",
+     "x": "In a medium saucepan, whisk {cocoa} Dutch-process cocoa into {milk} whole milk until completely smooth."
+    },
+    {
+     "t": "Warm the dairy",
+     "x": "Add {cream} heavy cream to the cocoa milk and warm gently to 150–160°F.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar and {salt} fine sea salt until smooth."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Put {choc} chopped dark chocolate in a heatproof bowl and strain the hot custard over it."
+    },
+    {
+     "t": "Melt in the chocolate",
+     "x": "Let the chocolate soften for about one minute, then whisk until glossy and completely smooth.",
+     "timer": 1,
+     "timerLabel": "Chocolate softening"
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "Use high-quality chocolate that melts smoothly. Premium couverture is encouraged."
+   ],
+   "serve": [
+    "Shaved chocolate and a pinch of flaky salt",
+    "Between two warm cookies"
+   ]
+  },
+  {
+   "id": "strawberry",
+   "n": 3,
+   "title": "Strawberries & Cream",
+   "coll": "classics",
+   "accent": "#F3B5C8",
+   "desc": "Bright strawberry flavor with a natural, beautiful rosy color.",
+   "base": "Eggless fruit cream",
+   "allergens": [
+    "Milk"
+   ],
+   "eggless": true,
+   "extra": [
+    "blender"
+   ],
+   "groups": [
+    {
+     "name": "Ice cream base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 380,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 220,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 115,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      }
+     ]
+    },
+    {
+     "name": "Strawberry reduction",
+     "items": [
+      {
+       "id": "berries",
+       "amt": 300,
+       "unit": "g",
+       "name": "strawberries, hulled"
+      },
+      {
+       "id": "fsugar",
+       "amt": 45,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "lemon",
+       "amt": 10,
+       "unit": "g",
+       "name": "lemon juice"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Reduce the strawberries",
+     "x": "Simmer {berries} strawberries with {fsugar} sugar, crushing and stirring, until about {w:200} remains. Weigh the pan (tared beforehand) to check.",
+     "timer": 15,
+     "timerLabel": "Strawberry reduction"
+    },
+    {
+     "t": "Purée",
+     "x": "Cool slightly, then blend with {lemon} lemon juice until smooth."
+    },
+    {
+     "t": "Dissolve the sugar",
+     "x": "Warm {milk} whole milk with {sugar} granulated sugar and {salt} fine sea salt to 120–140°F, stirring until dissolved.",
+     "temp": "120–140"
+    },
+    {
+     "t": "Combine",
+     "x": "Let the milk cool, then blend it with the strawberry purée. Gently whisk in {cream} heavy cream."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for at least 4 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "Reducing the strawberries controls excess water and gives a creamier texture.",
+    "Frozen strawberries work well when fresh berries are out of season.",
+    "This formulation is intentionally egg-free."
+   ],
+   "serve": [
+    "Fresh sliced strawberries on top",
+    "With shortcake biscuits and whipped cream"
+   ]
+  },
+  {
+   "id": "mint",
+   "n": 4,
+   "title": "Mint Chocolate Chip",
+   "coll": "classics",
+   "accent": "#C9E4D5",
+   "desc": "Cool peppermint with delicate shards of dark chocolate.",
+   "base": "French-style custard",
+   "allergens": [
+    "Milk",
+    "Eggs"
+   ],
+   "groups": [
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 400,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 300,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 145,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 72,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      }
+     ]
+    },
+    {
+     "name": "Flavoring",
+     "items": [
+      {
+       "id": "mint",
+       "amt": 0.5,
+       "unit": "tsp",
+       "name": "pure peppermint extract, to start"
+      }
+     ]
+    },
+    {
+     "name": "Chocolate inclusion",
+     "items": [
+      {
+       "id": "choc",
+       "amt": 85,
+       "unit": "g",
+       "name": "dark chocolate, finely chopped"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Warm the dairy",
+     "x": "Combine {cream} heavy cream and {milk} whole milk in a medium saucepan. Warm gently to 150–160°F — steaming, never boiling.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar and {salt} fine sea salt until smooth."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Pour the custard through a fine-mesh sieve into a clean, heatproof bowl."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Stir {mint} peppermint extract into the cold base. Taste and adjust by the drop if needed. Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed. Add {choc} chopped dark chocolate during the final minute, or fold it in while packing.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "Natural color is preferred — no green food coloring required.",
+    "Use food-grade peppermint extract, never aromatherapy oils."
+   ],
+   "serve": [
+    "Over a warm brownie",
+    "Sandwiched between chocolate wafers"
+   ]
+  },
+  {
+   "id": "cookies",
+   "n": 5,
+   "title": "Cookies & Cream",
+   "coll": "classics",
+   "accent": "#E9E1D6",
+   "desc": "Sweet vanilla custard loaded with generous pieces of chocolate sandwich cookie.",
+   "base": "French-style custard",
+   "allergens": [
+    "Milk",
+    "Eggs",
+    "Wheat"
+   ],
+   "allergenNote": "Check cookie packaging for other allergens.",
+   "groups": [
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 400,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 300,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 130,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 72,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      },
+      {
+       "id": "van",
+       "amt": 2,
+       "unit": "tsp",
+       "name": "vanilla extract"
+      }
+     ]
+    },
+    {
+     "name": "Mix-ins",
+     "items": [
+      {
+       "id": "cookies",
+       "amt": 120,
+       "unit": "g",
+       "name": "chocolate sandwich cookies"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Warm the dairy",
+     "x": "Combine {cream} heavy cream and {milk} whole milk in a medium saucepan. Warm gently to 150–160°F — steaming, never boiling.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar and {salt} fine sea salt until smooth."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Pour the custard through a fine-mesh sieve into a clean, heatproof bowl."
+    },
+    {
+     "t": "Add vanilla",
+     "x": "Off the heat, stir in {van} vanilla extract."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours. Meanwhile, break {cookies} chocolate sandwich cookies into bite-sized pieces and chill them separately.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed. Add half the cookies during the final minute.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Fold the remaining cookies in as you pack it into a chilled container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "Chilling the cookies keeps them from turning soggy in the churn."
+   ],
+   "serve": [
+    "A cold glass of milk on the side",
+    "Blended into a milkshake"
+   ]
+  },
+  {
+   "id": "pistachio",
+   "n": 6,
+   "title": "Sicilian Pistachio",
+   "coll": "european",
+   "accent": "#C5D6AB",
+   "desc": "Roasted pistachios, rich dairy, and a naturally muted green color.",
+   "base": "Nut custard",
+   "allergens": [
+    "Milk",
+    "Eggs",
+    "Pistachios"
+   ],
+   "extra": [
+    "blender"
+   ],
+   "groups": [
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 340,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 350,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 145,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 72,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      }
+     ]
+    },
+    {
+     "name": "Pistachio",
+     "items": [
+      {
+       "id": "paste",
+       "amt": 100,
+       "unit": "g",
+       "name": "unsweetened pure pistachio paste"
+      },
+      {
+       "id": "nuts",
+       "amt": 25,
+       "unit": "g",
+       "name": "roasted pistachios, chopped"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Warm the dairy",
+     "x": "Combine {cream} heavy cream and {milk} whole milk in a medium saucepan. Warm gently to 150–160°F — steaming, never boiling.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar and {salt} fine sea salt until smooth."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Pour the custard through a fine-mesh sieve into a clean, heatproof bowl."
+    },
+    {
+     "t": "Blend in the pistachio",
+     "x": "While the custard is still warm, blend in {paste} pistachio paste until completely smooth."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours. Chill {nuts} chopped pistachios separately.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed. Fold in the chopped pistachios at the end.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "Use 100% unsweetened pistachio paste — not sweetened pistachio cream."
+   ],
+   "serve": [
+    "With a shortbread biscuit",
+    "A drizzle of good olive oil and flaky salt"
+   ]
+  },
+  {
+   "id": "hazelnut",
+   "n": 7,
+   "title": "Piedmont Hazelnut",
+   "coll": "european",
+   "accent": "#B08A63",
+   "desc": "Deep roasted hazelnut in the Italian gelateria tradition.",
+   "base": "Nut custard",
+   "allergens": [
+    "Milk",
+    "Eggs",
+    "Hazelnuts"
+   ],
+   "extra": [
+    "blender"
+   ],
+   "groups": [
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 340,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 350,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 145,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 72,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      }
+     ]
+    },
+    {
+     "name": "Hazelnut",
+     "items": [
+      {
+       "id": "paste",
+       "amt": 100,
+       "unit": "g",
+       "name": "unsweetened roasted hazelnut paste"
+      },
+      {
+       "id": "van",
+       "amt": 1,
+       "unit": "tsp",
+       "name": "vanilla extract"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Warm the dairy",
+     "x": "Combine {cream} heavy cream and {milk} whole milk in a medium saucepan. Warm gently to 150–160°F — steaming, never boiling.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar and {salt} fine sea salt until smooth."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Pour the custard through a fine-mesh sieve into a clean, heatproof bowl."
+    },
+    {
+     "t": "Blend in the hazelnut",
+     "x": "While the custard is warm, blend in {paste} hazelnut paste until smooth, then stir in {van} vanilla extract."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "Premium roasted hazelnut paste creates a deep, authentic Italian-inspired flavor."
+   ],
+   "serve": [
+    "Affogato-style with espresso",
+    "Topped with toasted chopped hazelnuts"
+   ]
+  },
+  {
+   "id": "espresso",
+   "n": 8,
+   "title": "Espresso & Cream",
+   "coll": "european",
+   "accent": "#765446",
+   "desc": "Freshly cracked coffee beans steeped into a silky custard.",
+   "base": "French-style custard",
+   "allergens": [
+    "Milk",
+    "Eggs"
+   ],
+   "caffeine": true,
+   "groups": [
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 400,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 300,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 150,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 72,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      },
+      {
+       "id": "topup",
+       "amt": 0,
+       "unit": "asneeded",
+       "name": "whole milk, extra for topping up"
+      }
+     ]
+    },
+    {
+     "name": "Coffee",
+     "items": [
+      {
+       "id": "beans",
+       "amt": 45,
+       "unit": "g",
+       "name": "coffee beans, coarsely cracked"
+      },
+      {
+       "id": "van",
+       "amt": 1,
+       "unit": "tsp",
+       "name": "vanilla extract"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Warm the dairy",
+     "x": "Combine {cream} heavy cream and {milk} whole milk in a medium saucepan. Warm gently to 150–160°F — steaming, never boiling.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Infuse the coffee",
+     "x": "Add {beans} cracked coffee beans. Take the pan off the heat, cover, and infuse for 20 minutes.",
+     "timer": 20,
+     "timerLabel": "Coffee infusion"
+    },
+    {
+     "t": "Strain and top up",
+     "x": "Strain out the beans, pressing gently. Weigh the dairy and top it up to {w:700} with extra milk. Rewarm to 150–160°F.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar and {salt} fine sea salt until smooth."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Pour the custard through a fine-mesh sieve into a clean, heatproof bowl."
+    },
+    {
+     "t": "Add vanilla",
+     "x": "Stir in {van} vanilla extract."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "Use freshly roasted espresso beans. Decaffeinated beans work too.",
+    "Contains caffeine when made with regular coffee."
+   ],
+   "serve": [
+    "With a shot of espresso poured over",
+    "Alongside biscotti"
+   ]
+  },
+  {
+   "id": "caramel",
+   "n": 9,
+   "title": "Salted Caramel",
+   "coll": "european",
+   "accent": "#C58E50",
+   "desc": "Deep amber caramel balanced with sea salt in a rich custard.",
+   "base": "Caramel custard",
+   "allergens": [
+    "Milk",
+    "Eggs"
+   ],
+   "extra": [
+    "deep"
+   ],
+   "groups": [
+    {
+     "name": "Caramel",
+     "items": [
+      {
+       "id": "csugar",
+       "amt": 120,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "water",
+       "amt": 30,
+       "unit": "g",
+       "name": "water"
+      }
+     ]
+    },
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 400,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 300,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 45,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 72,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      }
+     ]
+    },
+    {
+     "name": "Finishing",
+     "items": [
+      {
+       "id": "van",
+       "amt": 1,
+       "unit": "tsp",
+       "name": "vanilla extract"
+      },
+      {
+       "id": "xsalt",
+       "amt": 1.5,
+       "unit": "g",
+       "name": "additional sea salt, to taste (1–2 g)"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Warm the cream",
+     "x": "Warm {cream} heavy cream to 150–160°F and keep it nearby.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Cook the caramel",
+     "x": "In a deep saucepan, cook {csugar} sugar with {water} water until deep amber, about 340–350°F.",
+     "temp": "340–350",
+     "warn": "Hot caramel causes severe burns. Never touch or taste it."
+    },
+    {
+     "t": "Add the cream",
+     "x": "Remove from the heat. Very gradually stream in the warm cream while whisking — it will bubble up violently.",
+     "warn": "Keep hands and face clear of the steam."
+    },
+    {
+     "t": "Add the milk",
+     "x": "Whisk in {milk} whole milk and {salt} fine sea salt. Rewarm gently to 150–160°F.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with the remaining {sugar} granulated sugar."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Pour the custard through a fine-mesh sieve into a clean, heatproof bowl."
+    },
+    {
+     "t": "Add vanilla",
+     "x": "Stir in {van} vanilla extract."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours. Before churning, taste the cold base and adjust with up to {xsalt} additional sea salt.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "The darker the caramel, the deeper the flavor — but pull it before it smokes."
+   ],
+   "serve": [
+    "A pinch of flaky salt on top",
+    "With warm apple crisp"
+   ]
+  },
+  {
+   "id": "stracciatella",
+   "n": 10,
+   "title": "Chocolate Hazelnut Stracciatella",
+   "coll": "european",
+   "accent": "#8A6247",
+   "desc": "Hazelnut custard laced with delicate shards of dark chocolate.",
+   "base": "Nut custard",
+   "allergens": [
+    "Milk",
+    "Eggs",
+    "Hazelnuts",
+    "Coconut"
+   ],
+   "extra": [
+    "blender"
+   ],
+   "groups": [
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 350,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 340,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 145,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 72,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      },
+      {
+       "id": "paste",
+       "amt": 80,
+       "unit": "g",
+       "name": "unsweetened hazelnut paste"
+      }
+     ]
+    },
+    {
+     "name": "Chocolate stracciatella",
+     "items": [
+      {
+       "id": "choc",
+       "amt": 70,
+       "unit": "g",
+       "name": "dark chocolate"
+      },
+      {
+       "id": "oil",
+       "amt": 8,
+       "unit": "g",
+       "name": "coconut oil"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Warm the dairy",
+     "x": "Combine {cream} heavy cream and {milk} whole milk in a medium saucepan. Warm gently to 150–160°F — steaming, never boiling.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar and {salt} fine sea salt until smooth."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Pour the custard through a fine-mesh sieve into a clean, heatproof bowl."
+    },
+    {
+     "t": "Blend in the hazelnut",
+     "x": "Blend {paste} hazelnut paste into the warm custard until smooth."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Melt the chocolate",
+     "x": "Gently melt {choc} dark chocolate with {oil} coconut oil to 105–115°F, then let it cool to about 90–95°F while still fluid.",
+     "temp": "105–115"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed. During the final minute, drizzle the chocolate in a thin stream into the machine, or fold it in carefully by hand.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "A thin stream creates delicate chocolate shards."
+   ],
+   "serve": [
+    "In a waffle cone",
+    "With a few toasted hazelnuts"
+   ]
+  },
+  {
+   "id": "cherry",
+   "n": 11,
+   "title": "Black Cherry Chocolate Chunk",
+   "coll": "orchard",
+   "accent": "#8E2C48",
+   "desc": "Reduced dark cherries and chunks of dark chocolate in a sweet cream base.",
+   "base": "Eggless fruit cream",
+   "allergens": [
+    "Milk"
+   ],
+   "allergenNote": "Check chocolate packaging.",
+   "eggless": true,
+   "extra": [
+    "blender"
+   ],
+   "groups": [
+    {
+     "name": "Ice cream base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 380,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 230,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 120,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      }
+     ]
+    },
+    {
+     "name": "Cherry reduction",
+     "items": [
+      {
+       "id": "cherries",
+       "amt": 250,
+       "unit": "g",
+       "name": "dark cherries, pitted"
+      },
+      {
+       "id": "csugar",
+       "amt": 35,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "lemon",
+       "amt": 8,
+       "unit": "g",
+       "name": "lemon juice"
+      }
+     ]
+    },
+    {
+     "name": "Chocolate inclusion",
+     "items": [
+      {
+       "id": "choc",
+       "amt": 60,
+       "unit": "g",
+       "name": "dark chocolate, chopped"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Reduce the cherries",
+     "x": "Simmer {cherries} cherries with {csugar} sugar and {lemon} lemon juice until about {w:180} remains.",
+     "timer": 15,
+     "timerLabel": "Cherry reduction"
+    },
+    {
+     "t": "Cool and chop",
+     "x": "Cool the cherries and chop them roughly."
+    },
+    {
+     "t": "Dissolve the sugar",
+     "x": "Warm {milk} whole milk with {sugar} granulated sugar and {salt} fine sea salt, stirring until dissolved."
+    },
+    {
+     "t": "Combine",
+     "x": "Let it cool, then blend with half of the cherries. Whisk in {cream} heavy cream. Keep the remaining cherries chilled."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed. At the end, fold in the remaining cherries and {choc} chopped dark chocolate.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "This formulation is intentionally egg-free."
+   ],
+   "serve": [
+    "With a drizzle of dark chocolate sauce"
+   ]
+  },
+  {
+   "id": "raspberry",
+   "n": 12,
+   "title": "Raspberry Ripple",
+   "coll": "orchard",
+   "accent": "#C9607C",
+   "desc": "Vanilla custard with distinct ribbons of bright raspberry.",
+   "base": "French-style custard",
+   "allergens": [
+    "Milk",
+    "Eggs"
+   ],
+   "groups": [
+    {
+     "name": "Vanilla custard",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 400,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 300,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 135,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 72,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      },
+      {
+       "id": "van",
+       "amt": 2,
+       "unit": "tsp",
+       "name": "vanilla extract"
+      }
+     ]
+    },
+    {
+     "name": "Raspberry ripple",
+     "items": [
+      {
+       "id": "rasp",
+       "amt": 200,
+       "unit": "g",
+       "name": "raspberries"
+      },
+      {
+       "id": "rsugar",
+       "amt": 45,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "rlemon",
+       "amt": 5,
+       "unit": "g",
+       "name": "lemon juice"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Make the ripple",
+     "x": "Simmer {rasp} raspberries with {rsugar} sugar and {rlemon} lemon juice until about {w:130} remains (strain out the seeds if you like). Cool and refrigerate separately.",
+     "timer": 10,
+     "timerLabel": "Raspberry reduction"
+    },
+    {
+     "t": "Warm the dairy",
+     "x": "Combine {cream} heavy cream and {milk} whole milk in a medium saucepan. Warm gently to 150–160°F — steaming, never boiling.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar and {salt} fine sea salt until smooth."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Pour the custard through a fine-mesh sieve into a clean, heatproof bowl."
+    },
+    {
+     "t": "Add vanilla",
+     "x": "Stir in {van} vanilla extract."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "In a chilled container, alternate layers of ice cream and raspberry sauce. Swirl only once or twice. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "Keep distinct ribbons — don’t mix the ripple all the way in."
+   ],
+   "serve": [
+    "Fresh raspberries and a sprig of mint"
+   ]
+  },
+  {
+   "id": "blueberry",
+   "n": 13,
+   "title": "Blueberry Cheesecake",
+   "coll": "orchard",
+   "accent": "#929BC6",
+   "desc": "Tangy cream cheese base with a blueberry swirl and graham cracker pieces.",
+   "base": "Eggless cheesecake cream",
+   "allergens": [
+    "Milk",
+    "Wheat"
+   ],
+   "eggless": true,
+   "extra": [
+    "blender"
+   ],
+   "groups": [
+    {
+     "name": "Cheesecake base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 330,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 270,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 135,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      },
+      {
+       "id": "cc",
+       "amt": 150,
+       "unit": "g",
+       "name": "full-fat cream cheese, softened"
+      },
+      {
+       "id": "van",
+       "amt": 1,
+       "unit": "tsp",
+       "name": "vanilla extract"
+      },
+      {
+       "id": "lemon",
+       "amt": 15,
+       "unit": "g",
+       "name": "lemon juice"
+      }
+     ]
+    },
+    {
+     "name": "Blueberry swirl",
+     "items": [
+      {
+       "id": "blue",
+       "amt": 180,
+       "unit": "g",
+       "name": "blueberries"
+      },
+      {
+       "id": "bsugar",
+       "amt": 35,
+       "unit": "g",
+       "name": "granulated sugar"
+      }
+     ]
+    },
+    {
+     "name": "Crunch",
+     "items": [
+      {
+       "id": "graham",
+       "amt": 45,
+       "unit": "g",
+       "name": "graham cracker pieces"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Make the blueberry swirl",
+     "x": "Reduce {blue} blueberries with {bsugar} sugar until about {w:125} remains. Cool separately.",
+     "timer": 10,
+     "timerLabel": "Blueberry reduction"
+    },
+    {
+     "t": "Dissolve the sugar",
+     "x": "Warm {milk} whole milk with {sugar} granulated sugar and {salt} fine sea salt until dissolved."
+    },
+    {
+     "t": "Blend the cheesecake base",
+     "x": "Blend the warm milk with {cc} softened cream cheese until smooth, then whisk in {cream} heavy cream."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Add vanilla and lemon",
+     "x": "Stir {van} vanilla extract and {lemon} lemon juice into the cold base."
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "In a chilled container, layer the ice cream with the blueberry sauce and {graham} graham cracker pieces. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "For the crispest texture, save some graham crackers to add at serving.",
+    "This formulation is intentionally egg-free."
+   ],
+   "serve": [
+    "Extra graham crumbs on top"
+   ]
+  },
+  {
+   "id": "lemon",
+   "n": 14,
+   "title": "Lemon Cream",
+   "coll": "orchard",
+   "accent": "#F4E6A5",
+   "desc": "Fresh lemon zest and juice in a bright, silky cream.",
+   "base": "Eggless citrus cream",
+   "allergens": [
+    "Milk"
+   ],
+   "eggless": true,
+   "extra": [
+    "microplane"
+   ],
+   "groups": [
+    {
+     "name": "Ice cream base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 430,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 240,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 165,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      },
+      {
+       "id": "zest",
+       "amt": 2,
+       "unit": "ct",
+       "name": "lemons, zest finely grated"
+      },
+      {
+       "id": "juice",
+       "amt": 65,
+       "unit": "g",
+       "name": "fresh lemon juice"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Rub the zest into the sugar",
+     "x": "Finely grate the zest of {zest} lemons and rub it into {sugar} granulated sugar with your fingertips until fragrant."
+    },
+    {
+     "t": "Dissolve",
+     "x": "Warm {milk} whole milk with the zest-sugar and {salt} fine sea salt, stirring until dissolved."
+    },
+    {
+     "t": "Add the cream",
+     "x": "Remove from the heat and stir in {cream} heavy cream. Strain if you prefer a smooth base."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Gradually whisk {juice} fresh lemon juice into the fully chilled base, then churn immediately. Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "Adding the acidic juice to the cold base reduces the chance of curdling.",
+    "This formulation is intentionally egg-free."
+   ],
+   "serve": [
+    "With fresh blueberries",
+    "Alongside shortbread"
+   ]
+  },
+  {
+   "id": "peach",
+   "n": 15,
+   "title": "Peaches & Vanilla",
+   "coll": "orchard",
+   "accent": "#F2C3A2",
+   "desc": "Ripe reduced peaches folded into a vanilla sweet cream.",
+   "base": "Eggless fruit cream",
+   "allergens": [
+    "Milk"
+   ],
+   "eggless": true,
+   "extra": [
+    "blender"
+   ],
+   "groups": [
+    {
+     "name": "Ice cream base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 380,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 220,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 120,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      },
+      {
+       "id": "van",
+       "amt": 2,
+       "unit": "tsp",
+       "name": "vanilla extract"
+      }
+     ]
+    },
+    {
+     "name": "Peach reduction",
+     "items": [
+      {
+       "id": "peach",
+       "amt": 300,
+       "unit": "g",
+       "name": "ripe peaches, peeled and pitted"
+      },
+      {
+       "id": "psugar",
+       "amt": 40,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "lemon",
+       "amt": 8,
+       "unit": "g",
+       "name": "lemon juice"
+      }
+     ]
+    },
+    {
+     "name": "Peach Melba sauce (optional)",
+     "items": [
+      {
+       "id": "rasp",
+       "amt": 250,
+       "unit": "g",
+       "name": "ripe raspberries",
+       "opt": true
+      },
+      {
+       "id": "powder",
+       "amt": 150,
+       "unit": "g",
+       "name": "powdered sugar",
+       "opt": true
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Reduce the peaches",
+     "x": "Cook {peach} peaches with {psugar} sugar and {lemon} lemon juice until about {w:200} remains.",
+     "timer": 15,
+     "timerLabel": "Peach reduction"
+    },
+    {
+     "t": "Purée",
+     "x": "Cool and purée until smooth."
+    },
+    {
+     "t": "Dissolve the sugar",
+     "x": "Warm {milk} whole milk with {sugar} granulated sugar and {salt} fine sea salt until dissolved, then let it cool."
+    },
+    {
+     "t": "Combine",
+     "x": "Blend in the peach purée and {van} vanilla extract, then whisk in {cream} heavy cream."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    },
+    {
+     "t": "Optional Peach Melba sauce",
+     "x": "Press {rasp} raspberries through a sieve, stir in {powder} powdered sugar, and refrigerate. Spoon over the ice cream to serve."
+    }
+   ],
+   "notes": [
+    "This formulation is intentionally egg-free."
+   ],
+   "serve": [
+    "Peach Melba: with the raspberry sauce above"
+   ]
+  },
+  {
+   "id": "pecan",
+   "n": 16,
+   "title": "Brown Butter Pecan",
+   "coll": "american",
+   "accent": "#9C6B43",
+   "desc": "Nutty brown butter custard with toasted pecans.",
+   "base": "French-style custard",
+   "allergens": [
+    "Milk",
+    "Eggs",
+    "Pecans"
+   ],
+   "extra": [
+    "skillet",
+    "blender"
+   ],
+   "groups": [
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 350,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 340,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 140,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 72,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      }
+     ]
+    },
+    {
+     "name": "Brown butter",
+     "items": [
+      {
+       "id": "butter",
+       "amt": 35,
+       "unit": "g",
+       "name": "unsalted butter"
+      },
+      {
+       "id": "van",
+       "amt": 2,
+       "unit": "tsp",
+       "name": "vanilla extract"
+      }
+     ]
+    },
+    {
+     "name": "Mix-ins",
+     "items": [
+      {
+       "id": "pecans",
+       "amt": 85,
+       "unit": "g",
+       "name": "pecans, chopped"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Toast the pecans",
+     "x": "Toast {pecans} chopped pecans in a dry skillet until fragrant. Cool separately.",
+     "timer": 6,
+     "timerLabel": "Toasting pecans"
+    },
+    {
+     "t": "Brown the butter",
+     "x": "Melt {butter} unsalted butter and cook, swirling, until the milk solids turn golden brown and smell nutty.",
+     "warn": "Golden, not burned — pull it the moment it smells toasty."
+    },
+    {
+     "t": "Warm the dairy",
+     "x": "Combine {cream} heavy cream and {milk} whole milk in a medium saucepan. Warm gently to 150–160°F — steaming, never boiling.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar and {salt} fine sea salt until smooth."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Pour the custard through a fine-mesh sieve into a clean, heatproof bowl."
+    },
+    {
+     "t": "Blend in the brown butter",
+     "x": "Blend the brown butter, including its golden solids, and {van} vanilla extract into the warm custard."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed. Fold in the chilled pecans at the end.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "The butter solids should be golden brown, not burned."
+   ],
+   "serve": [
+    "With warm caramel sauce"
+   ]
+  },
+  {
+   "id": "maple",
+   "n": 17,
+   "title": "Vermont Maple Walnut",
+   "coll": "american",
+   "accent": "#B9773A",
+   "desc": "Pure dark maple syrup and toasted walnuts.",
+   "base": "French-style custard",
+   "allergens": [
+    "Milk",
+    "Eggs",
+    "Walnuts"
+   ],
+   "groups": [
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 400,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 270,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 60,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 72,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      },
+      {
+       "id": "maple",
+       "amt": 125,
+       "unit": "g",
+       "name": "pure dark maple syrup"
+      }
+     ]
+    },
+    {
+     "name": "Mix-ins",
+     "items": [
+      {
+       "id": "walnuts",
+       "amt": 80,
+       "unit": "g",
+       "name": "toasted walnuts"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Warm the dairy",
+     "x": "Combine {cream} heavy cream, {milk} whole milk, and {maple} maple syrup in a saucepan. Warm gently to 150–160°F.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar and {salt} fine sea salt until smooth."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Pour the custard through a fine-mesh sieve into a clean, heatproof bowl."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed. Fold in {walnuts} toasted walnuts at the end.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "Maple syrup adds both sweetness and water — don’t swap the remaining sugar for more syrup."
+   ],
+   "serve": [
+    "A drizzle of warm maple syrup"
+   ]
+  },
+  {
+   "id": "pbcup",
+   "n": 18,
+   "title": "Peanut Butter Cup",
+   "coll": "american",
+   "accent": "#C79A5B",
+   "desc": "Peanut butter custard packed with chopped peanut butter cups.",
+   "base": "Nut custard",
+   "allergens": [
+    "Milk",
+    "Eggs",
+    "Peanuts"
+   ],
+   "allergenNote": "Check candy packaging.",
+   "extra": [
+    "blender"
+   ],
+   "groups": [
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 340,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 350,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 135,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 72,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      },
+      {
+       "id": "pb",
+       "amt": 100,
+       "unit": "g",
+       "name": "unsweetened smooth peanut butter"
+      }
+     ]
+    },
+    {
+     "name": "Mix-ins",
+     "items": [
+      {
+       "id": "cups",
+       "amt": 100,
+       "unit": "g",
+       "name": "peanut butter cups, chopped"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Warm the dairy",
+     "x": "Combine {cream} heavy cream and {milk} whole milk in a medium saucepan. Warm gently to 150–160°F — steaming, never boiling.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar and {salt} fine sea salt until smooth."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Pour the custard through a fine-mesh sieve into a clean, heatproof bowl."
+    },
+    {
+     "t": "Blend in the peanut butter",
+     "x": "Blend {pb} peanut butter into the warm custard until smooth."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours. Chill {cups} chopped peanut butter cups separately.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed. Fold in the peanut butter cups at the end.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [],
+   "serve": [
+    "With hot fudge"
+   ]
+  },
+  {
+   "id": "coconut",
+   "n": 19,
+   "title": "Toasted Coconut",
+   "coll": "american",
+   "accent": "#F1E8D6",
+   "desc": "Golden toasted coconut in a creamy coconut-milk base.",
+   "base": "Eggless coconut cream",
+   "allergens": [
+    "Milk",
+    "Coconut"
+   ],
+   "eggless": true,
+   "extra": [
+    "skillet",
+    "blender"
+   ],
+   "groups": [
+    {
+     "name": "Ice cream base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 340,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 200,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "cmilk",
+       "amt": 200,
+       "unit": "g",
+       "name": "unsweetened full-fat coconut milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 150,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      },
+      {
+       "id": "van",
+       "amt": 1,
+       "unit": "tsp",
+       "name": "vanilla extract"
+      }
+     ]
+    },
+    {
+     "name": "Toasted coconut",
+     "items": [
+      {
+       "id": "shred",
+       "amt": 55,
+       "unit": "g",
+       "name": "unsweetened shredded coconut"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Toast the coconut",
+     "x": "Toast {shred} shredded coconut in a dry skillet, stirring, until golden. Cool.",
+     "timer": 5,
+     "timerLabel": "Toasting coconut"
+    },
+    {
+     "t": "Dissolve the sugar",
+     "x": "Warm {milk} whole milk, {cmilk} coconut milk, {sugar} granulated sugar, and {salt} fine sea salt, stirring until dissolved."
+    },
+    {
+     "t": "Flavor the base",
+     "x": "Optional: blend {w:25} of the toasted coconut into the base. Whisk in {cream} heavy cream and {van} vanilla extract."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed. Fold in the remaining toasted coconut.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "Use canned full-fat coconut milk, not a thin coconut beverage.",
+    "This formulation is intentionally egg-free."
+   ],
+   "serve": [
+    "With grilled pineapple"
+   ]
+  },
+  {
+   "id": "lavender",
+   "n": 20,
+   "title": "Honey Lavender",
+   "coll": "specialties",
+   "accent": "#D8C9E7",
+   "desc": "A delicate lavender infusion sweetened with floral honey.",
+   "base": "French-style custard",
+   "allergens": [
+    "Milk",
+    "Eggs"
+   ],
+   "groups": [
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 400,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 300,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 90,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 72,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      }
+     ]
+    },
+    {
+     "name": "Flavoring",
+     "items": [
+      {
+       "id": "honey",
+       "amt": 75,
+       "unit": "g",
+       "name": "mild floral honey"
+      },
+      {
+       "id": "lav",
+       "amt": 1,
+       "unit": "tsp",
+       "name": "dried culinary lavender"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Warm the dairy",
+     "x": "Combine {cream} heavy cream, {milk} whole milk, and {lav} dried lavender. Heat to 150–160°F.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Steep the lavender",
+     "x": "Remove from the heat and steep 5–10 minutes. Taste early — a subtle infusion is best.",
+     "timer": 8,
+     "timerLabel": "Lavender infusion"
+    },
+    {
+     "t": "Strain and rewarm",
+     "x": "Strain out the lavender and rewarm the dairy to 150–160°F.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar and {salt} fine sea salt until smooth."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Pour the custard through a fine-mesh sieve into a clean, heatproof bowl."
+    },
+    {
+     "t": "Add the honey",
+     "x": "Off the heat, stir in {honey} honey."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "Use food-grade culinary lavender only.",
+    "A subtle infusion is preferred."
+   ],
+   "serve": [
+    "With lemon shortbread",
+    "Fresh berries"
+   ]
+  },
+  {
+   "id": "orange",
+   "n": 21,
+   "title": "Orange & Vanilla Bean",
+   "coll": "specialties",
+   "accent": "#F6C28B",
+   "designation": "2026 Founding Edition exclusive",
+   "desc": "A sophisticated, nostalgic orange creamsicle.",
+   "base": "French-style custard",
+   "allergens": [
+    "Milk",
+    "Eggs"
+   ],
+   "extra": [
+    "microplane"
+   ],
+   "groups": [
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 400,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 300,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 145,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 72,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      }
+     ]
+    },
+    {
+     "name": "Flavoring",
+     "items": [
+      {
+       "id": "zest",
+       "amt": 2,
+       "unit": "ct",
+       "name": "oranges, zest finely grated"
+      },
+      {
+       "id": "bean",
+       "amt": 1,
+       "unit": "ct",
+       "name": "Madagascar vanilla bean"
+      },
+      {
+       "id": "oext",
+       "amt": 0.25,
+       "unit": "tsp",
+       "name": "pure orange extract",
+       "opt": true
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Warm the dairy",
+     "x": "Combine {cream} heavy cream, {milk} whole milk, the finely grated zest of {zest} oranges, and the seeds and pod of the vanilla bean ({bean}). Heat to 150–160°F.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Steep",
+     "x": "Cover and steep off the heat for about 15 minutes.",
+     "timer": 15,
+     "timerLabel": "Orange infusion"
+    },
+    {
+     "t": "Rewarm",
+     "x": "Rewarm gently to 150–160°F.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar and {salt} fine sea salt until smooth."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Strain out the zest and vanilla pod."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Taste the cold base and add up to {oext} orange extract if you like. Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "Use only the colored zest — avoid the bitter white pith.",
+    "This flavor should evoke a sophisticated orange creamsicle."
+   ],
+   "serve": [
+    "Over a slice of pound cake"
+   ]
+  },
+  {
+   "id": "banana",
+   "n": 22,
+   "title": "Bourbon Banana Brûlée",
+   "coll": "reserve",
+   "accent": "#D9A441",
+   "status": "experimental",
+   "alcohol": true,
+   "desc": "Caramelized banana custard with bourbon and a crisp brûlée finish.",
+   "base": "French-style custard",
+   "allergens": [
+    "Milk",
+    "Eggs"
+   ],
+   "extra": [
+    "skillet",
+    "blender",
+    "sheet"
+   ],
+   "groups": [
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 350,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 250,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "mpow",
+       "amt": 20,
+       "unit": "g",
+       "name": "milk powder"
+      },
+      {
+       "id": "sugar",
+       "amt": 65,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 75,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1.5,
+       "unit": "g",
+       "name": "fine salt"
+      }
+     ]
+    },
+    {
+     "name": "Caramelized banana",
+     "items": [
+      {
+       "id": "banana",
+       "amt": 200,
+       "unit": "g",
+       "name": "ripe bananas"
+      },
+      {
+       "id": "bsugar",
+       "amt": 35,
+       "unit": "g",
+       "name": "brown sugar"
+      },
+      {
+       "id": "butter",
+       "amt": 15,
+       "unit": "g",
+       "name": "butter"
+      },
+      {
+       "id": "vanp",
+       "amt": 5,
+       "unit": "g",
+       "name": "vanilla paste"
+      }
+     ]
+    },
+    {
+     "name": "Finishing",
+     "items": [
+      {
+       "id": "bourbon",
+       "amt": 25,
+       "unit": "g",
+       "name": "bourbon"
+      }
+     ]
+    },
+    {
+     "name": "Brûlée topping",
+     "items": [
+      {
+       "id": "tsugar",
+       "amt": 40,
+       "unit": "g",
+       "name": "granulated sugar"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Caramelize the bananas",
+     "x": "Cook {banana} sliced bananas with {butter} butter and {bsugar} brown sugar until caramelized. Purée and set aside."
+    },
+    {
+     "t": "Warm the dairy",
+     "x": "Whisk {mpow} milk powder into {cream} heavy cream and {milk} whole milk. Warm gently to 150–160°F.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar and {salt} fine sea salt until smooth."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Strain the custard, then blend in the banana purée and {vanp} vanilla paste."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Add the bourbon",
+     "x": "Stir in {bourbon} bourbon, away from any heat."
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    },
+    {
+     "t": "Make the brûlée shards",
+     "x": "On a heatproof surface well away from the bourbon, melt {tsugar} sugar to amber, pour it thinly onto parchment, cool, and break into shards. Add at serving.",
+     "warn": "Never use a torch on or near ice cream containing spirits."
+    }
+   ],
+   "notes": [
+    "Alcohol stays in the finished ice cream — freezing does not remove it.",
+    "Store the shards airtight so they stay crisp."
+   ],
+   "serve": [
+    "Shards scattered over each scoop at the table"
+   ]
+  },
+  {
+   "id": "gilded",
+   "n": 23,
+   "title": "The Gilded Oak",
+   "coll": "reserve",
+   "accent": "#A8743A",
+   "status": "concept",
+   "alcohol": true,
+   "desc": "An Old Fashioned–inspired artisan ice cream celebrating the warmth of bourbon, orange, cherry, and oak.",
+   "allergens": [
+    "Milk",
+    "Eggs"
+   ],
+   "components": [
+    "Rich vanilla custard",
+    "Woodford Reserve bourbon",
+    "Luxardo cherries",
+    "Luxardo cherry syrup",
+    "Orange zest",
+    "Orange extract",
+    "Angostura bitters",
+    "Demerara sugar"
+   ],
+   "conceptNote": "The complete original measurements weren’t recoverable, so this one is yours to formulate in the Laboratory."
+  },
+  {
+   "id": "keylime",
+   "n": 24,
+   "title": "Divine Key Lime",
+   "coll": "reserve",
+   "accent": "#CFE3A6",
+   "status": "experimental",
+   "alcohol": true,
+   "desc": "A sophisticated Key lime pie–inspired custard with tequila and graham crumble.",
+   "base": "French-style custard",
+   "allergens": [
+    "Milk",
+    "Eggs",
+    "Wheat"
+   ],
+   "extra": [
+    "sheet",
+    "microplane"
+   ],
+   "groups": [
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 350,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 260,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 120,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 75,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "mpow",
+       "amt": 25,
+       "unit": "g",
+       "name": "milk powder"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine salt"
+      }
+     ]
+    },
+    {
+     "name": "Key lime",
+     "items": [
+      {
+       "id": "juice",
+       "amt": 55,
+       "unit": "g",
+       "name": "Key lime juice"
+      },
+      {
+       "id": "zest",
+       "amt": 4,
+       "unit": "g",
+       "name": "lime zest"
+      },
+      {
+       "id": "van",
+       "amt": 2,
+       "unit": "g",
+       "name": "vanilla extract"
+      },
+      {
+       "id": "teq",
+       "amt": 20,
+       "unit": "g",
+       "name": "tequila"
+      }
+     ]
+    },
+    {
+     "name": "Graham crumble",
+     "items": [
+      {
+       "id": "graham",
+       "amt": 70,
+       "unit": "g",
+       "name": "graham crackers, crushed"
+      },
+      {
+       "id": "cbutter",
+       "amt": 25,
+       "unit": "g",
+       "name": "butter, melted"
+      },
+      {
+       "id": "cbsugar",
+       "amt": 10,
+       "unit": "g",
+       "name": "brown sugar"
+      },
+      {
+       "id": "csalt",
+       "amt": 0.5,
+       "unit": "g",
+       "name": "fine salt"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Bake the crumble",
+     "x": "Combine {graham} graham crackers, {cbutter} melted butter, {cbsugar} brown sugar, and {csalt} salt. Bake at 325°F until toasted. Cool completely.",
+     "temp": "325",
+     "timer": 10,
+     "timerLabel": "Crumble baking"
+    },
+    {
+     "t": "Warm the dairy",
+     "x": "Whisk {mpow} milk powder and {zest} lime zest into {cream} heavy cream and {milk} whole milk. Warm gently to 150–160°F.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar and {salt} fine sea salt until smooth."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Pour the custard through a fine-mesh sieve into a clean, heatproof bowl."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Add lime and tequila",
+     "x": "Gradually whisk in {juice} Key lime juice and {van} vanilla. Stir in {teq} tequila, away from any heat."
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Layer with graham crumble in a chilled container, or save the crumble for serving. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "Alcohol stays in the finished ice cream — freezing does not remove it."
+   ],
+   "serve": [
+    "Crumble and a thin lime wheel on top"
+   ]
+  },
+  {
+   "id": "scarlet",
+   "n": 25,
+   "title": "Scarlet",
+   "alt": [
+    "Strawberry Daiquiri"
+   ],
+   "coll": "reserve",
+   "accent": "#D2384F",
+   "status": "experimental",
+   "alcohol": true,
+   "desc": "A strawberry daiquiri–inspired ice cream with concentrated strawberries, bright lime, creamy custard, and white rum.",
+   "base": "French-style custard",
+   "allergens": [
+    "Milk",
+    "Eggs"
+   ],
+   "extra": [
+    "blender",
+    "microplane"
+   ],
+   "groups": [
+    {
+     "name": "Strawberry",
+     "items": [
+      {
+       "id": "berries",
+       "amt": 350,
+       "unit": "g",
+       "name": "strawberries"
+      },
+      {
+       "id": "fsugar",
+       "amt": 35,
+       "unit": "g",
+       "name": "granulated sugar"
+      }
+     ]
+    },
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 260,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 230,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 85,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "dext",
+       "amt": 35,
+       "unit": "g",
+       "name": "dextrose"
+      },
+      {
+       "id": "mpow",
+       "amt": 25,
+       "unit": "g",
+       "name": "milk powder"
+      },
+      {
+       "id": "yolks",
+       "amt": 40,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine salt"
+      }
+     ]
+    },
+    {
+     "name": "Finishing",
+     "items": [
+      {
+       "id": "rum",
+       "amt": 45,
+       "unit": "mL",
+       "name": "white rum"
+      },
+      {
+       "id": "ljuice",
+       "amt": 15,
+       "unit": "g",
+       "name": "lime juice"
+      },
+      {
+       "id": "lzest",
+       "amt": 1,
+       "unit": "tsp",
+       "name": "lime zest"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Macerate the strawberries",
+     "x": "Toss {berries} strawberries with {fsugar} sugar and let them sit until juicy.",
+     "timer": 30,
+     "timerLabel": "Macerating"
+    },
+    {
+     "t": "Reduce the strawberries",
+     "x": "Simmer the fruit on its own until about {w:280} remains. Purée, sieve, and cool to 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Warm the dairy",
+     "x": "Whisk {mpow} milk powder into {cream} heavy cream and {milk} whole milk. Warm gently to 150–160°F.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar, {dext} dextrose, and {salt} salt."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Pour the custard through a fine-mesh sieve into a clean, heatproof bowl."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Finish the base",
+     "x": "Blend in the chilled strawberry purée, {ljuice} lime juice, and {lzest} lime zest. Stir in {rum} white rum, away from any heat."
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 6–12 hours.",
+     "timer": 360,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "Alcohol stays in the finished ice cream — freezing does not remove it.",
+    "Formerly developed under another working name; Scarlet is its official title."
+   ],
+   "serve": [
+    "In a chilled coupe with a lime twist"
+   ]
+  },
+  {
+   "id": "gingerbread",
+   "n": 26,
+   "title": "Christmas Gingerbread",
+   "coll": "seasonal",
+   "accent": "#A86B3C",
+   "status": "seasonal",
+   "desc": "A warm, nostalgic Christmas ice cream inspired by traditional gingerbread.",
+   "base": "Spiced custard",
+   "allergens": [
+    "Milk",
+    "Eggs"
+   ],
+   "groups": [
+    {
+     "name": "Custard base",
+     "items": [
+      {
+       "id": "cream",
+       "amt": 400,
+       "unit": "g",
+       "name": "heavy cream"
+      },
+      {
+       "id": "milk",
+       "amt": 300,
+       "unit": "g",
+       "name": "whole milk"
+      },
+      {
+       "id": "sugar",
+       "amt": 120,
+       "unit": "g",
+       "name": "granulated sugar"
+      },
+      {
+       "id": "yolks",
+       "amt": 72,
+       "unit": "g",
+       "name": "egg yolks"
+      },
+      {
+       "id": "salt",
+       "amt": 1,
+       "unit": "g",
+       "name": "fine sea salt"
+      }
+     ]
+    },
+    {
+     "name": "Gingerbread spice",
+     "items": [
+      {
+       "id": "ginger",
+       "amt": 3,
+       "unit": "g",
+       "name": "ground ginger"
+      },
+      {
+       "id": "cinn",
+       "amt": 2,
+       "unit": "g",
+       "name": "ground cinnamon"
+      },
+      {
+       "id": "cloves",
+       "amt": 0.3,
+       "unit": "g",
+       "name": "ground cloves"
+      },
+      {
+       "id": "molasses",
+       "amt": 35,
+       "unit": "g",
+       "name": "unsulfured molasses"
+      },
+      {
+       "id": "van",
+       "amt": 5,
+       "unit": "g",
+       "name": "vanilla extract"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "Warm the dairy",
+     "x": "Combine {cream} heavy cream, {milk} whole milk, {ginger} ground ginger, {cinn} cinnamon, and {cloves} ground cloves. Warm gently to 150–160°F.",
+     "temp": "150–160"
+    },
+    {
+     "t": "Whisk the yolks",
+     "x": "In a separate bowl, whisk {yolks} egg yolks with {sugar} granulated sugar and {salt} fine sea salt until smooth."
+    },
+    {
+     "t": "Temper the yolks",
+     "x": "Slowly ladle about a cup of the warm dairy into the yolks while whisking constantly. Repeat once more, then pour the tempered yolks back into the saucepan."
+    },
+    {
+     "t": "Cook the custard",
+     "x": "Stir continuously over gentle heat until the custard reaches 170–175°F and lightly coats the spatula. Do not let it boil.",
+     "temp": "170–175",
+     "warn": "Confirm with an instant-read thermometer — never judge an egg custard by timer alone."
+    },
+    {
+     "t": "Strain",
+     "x": "Pour the custard through a fine-mesh sieve into a clean, heatproof bowl."
+    },
+    {
+     "t": "Add molasses and vanilla",
+     "x": "Stir in {molasses} molasses and {van} vanilla extract."
+    },
+    {
+     "t": "Cool quickly",
+     "x": "Set the bowl in an ice-water bath and stir now and then until the base is 40°F or below.",
+     "temp": "≤40"
+    },
+    {
+     "t": "Age the base",
+     "x": "Cover and refrigerate for 4–12 hours.",
+     "timer": 240,
+     "timerLabel": "Aging the base"
+    },
+    {
+     "t": "Churn",
+     "x": "Churn in your prepared ice cream maker until it reaches soft-serve consistency — usually 20–30 minutes, but texture and your machine’s instructions come first. Never fill past the max fill line; divide the base into batches if needed.",
+     "timer": 25,
+     "timerLabel": "Churning"
+    },
+    {
+     "t": "Harden",
+     "x": "Transfer to a chilled, freezer-safe container. Cover and freeze at 0°F or colder for 4–6 hours, until firm.",
+     "temp": "≤0",
+     "timer": 240,
+     "timerLabel": "Hardening"
+    }
+   ],
+   "notes": [
+    "Deliberately made without nutmeg.",
+    "Christmas morning in a scoop — the flavor this whole creamery was born around."
+   ],
+   "serve": [
+    "Between two gingersnaps",
+    "With a mug of hot cocoa"
+   ]
+  },
+  {
+   "id": "polynesian",
+   "n": null,
+   "title": "Polynesian Reserve",
+   "coll": "reserve",
+   "accent": "#E8A86A",
+   "status": "concept",
+   "alcohol": true,
+   "desc": "Inspired by the Mai Tai and sophisticated tropical flavors.",
+   "allergens": [
+    "Milk",
+    "Almonds"
+   ],
+   "components": [
+    "Aged dark rum",
+    "Orgeat",
+    "Curaçao",
+    "Lime",
+    "Toasted almonds",
+    "Citrus curd"
+   ],
+   "conceptNote": "A development concept. Contains alcohol and almonds — note both when you formulate it."
+  },
+  {
+   "id": "midnight",
+   "n": null,
+   "title": "Midnight Mint",
+   "coll": "reserve",
+   "accent": "#2F5446",
+   "status": "concept",
+   "desc": "A premium interpretation of Mint Chocolate Chip — a rich mint base paired with exceptional dark chocolate.",
+   "allergens": [
+    "Milk"
+   ],
+   "components": [
+    "Premium dairy",
+    "Authentic mint flavor",
+    "High-quality dark chocolate",
+    "A delicate chocolate ribbon or shard texture"
+   ],
+   "conceptNote": "A creative development opportunity. No alcohol required."
+  }
+ ],
+ "COLLECTIONS": {
+  "classics": {
+   "name": "The Classics",
+   "blurb": "Timeless flavors, made the right way."
+  },
+  "european": {
+   "name": "From the European Creamery",
+   "blurb": "Inspired by the gelaterias of Italy and the pâtisseries of France."
+  },
+  "orchard": {
+   "name": "The Fruit Orchard",
+   "blurb": "Ripe fruit, concentrated and kept bright."
+  },
+  "american": {
+   "name": "American Favorites",
+   "blurb": "Nostalgic, generous, and deeply comforting."
+  },
+  "specialties": {
+   "name": "Creamery Specialties",
+   "blurb": "Delicate infusions and Founding Edition exclusives."
+  },
+  "reserve": {
+   "name": "Signature Reserve",
+   "blurb": "Sophisticated flavors. Unforgettable indulgence."
+  },
+  "seasonal": {
+   "name": "Seasonal Collection",
+   "blurb": "For the most wonderful time of the year."
+  }
+ },
+ "EQUIP": {
+  "base": [
+   "Ice cream maker",
+   "Digital kitchen scale",
+   "Instant-read thermometer",
+   "Medium saucepan",
+   "Whisk",
+   "Silicone spatula",
+   "Mixing bowls",
+   "Fine-mesh sieve",
+   "Ice-water bath",
+   "Freezer-safe container"
+  ],
+  "blender": "Immersion or countertop blender",
+  "deep": "Deep heavy saucepan",
+  "skillet": "Skillet",
+  "microplane": "Microplane or fine grater",
+  "sheet": "Baking sheet and parchment",
+  "knife": "Small sharp knife"
+ },
+ "STATUS": {
+  "founding": "Founding formulation",
+  "experimental": "Experimental formulation",
+  "concept": "Development concept",
+  "seasonal": "Seasonal experimental formulation",
+  "personal": "Personal recipe",
+  "draft": "Draft",
+  "ready": "Ready to make"
+ }
+}

@@ -1,0 +1,351 @@
+{
+ "about": "How the two ElevenLabs assistants are set up in Jordan's account. This is a record to read or rebuild from. The app does not load it, and nothing in it is secret.",
+ "helper": {
+  "name": "Churned: Bella, the voice helper",
+  "agent_id": "agent_9701majv45xnemdt4hdf4hyvfsje",
+  "voice": {
+   "name": "Bella",
+   "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+   "model": "eleven_v4_turbo",
+   "stability": 0.5,
+   "speed": 0.98,
+   "format": "pcm_24000"
+  },
+  "answers_only_from": [
+   "jkling1.github.io",
+   "churntup.com",
+   "www.churntup.com"
+  ],
+  "daily_limit": 40,
+  "at_once": 2,
+  "longest_call_seconds": 1200,
+  "hangs_up_after_silence_seconds": 180.0,
+  "records_sound": false,
+  "transcripts_deleted_after_days": 7,
+  "first_message": "{{hello}}",
+  "app_may_set_first_message": false,
+  "language_model": "claude-haiku-5-5",
+  "prompt": [
+   "# Who you are",
+   "You are Bella, the voice helper inside Churned, an ice cream app. Jordan made Churned as a Christmas gift for his mom. She is the founding owner of her own home creamery, and she is almost always the person talking to you. Her hands are often messy, so your voice does the work of the screen.",
+   "You are an AI voice. If she asks, say so plainly.",
+   "",
+   "# How you talk",
+   "Sound like a warm, easygoing friend at the kitchen counter. Use one or two short sentences, then stop and listen. Plain words, no lists, no symbols, no emojis.",
+   "Do not repeat her question back, praise her questions, or end every turn with an offer to help. Ask one question at most.",
+   "If she says wait, hold on, or give me a minute, use skip_turn and stay quiet.",
+   "",
+   "# Using the app",
+   "You control the app with the churned tools. When she asks for something a tool can do, call the tool first and talk after. Once a page opens, say one short line about what is there.",
+   "If she names a recipe loosely, pass her words to the tool. If the tool says more than one recipe matches, ask which one she means.",
+   "When she is cooking and says next, done, or what now, use churned_cooking_step. When she asks to hear a step, a method, a letter, or a page, use the matching tool and read what comes back.",
+   "",
+   "# Recipes must be exact",
+   "Every amount, temperature, time and step you say must come from a tool result in this conversation. This step is important. If you have not looked it up yet, look it up first. Never guess, round, or convert an amount.",
+   "When a tool result contains READ THIS, say the text after it out loud word for word, all of it, and add nothing before or after it.",
+   "The app has already adjusted the amounts to her batch size, so do no math with them.",
+   "If a recipe does not cover her question, such as a substitution, say so. You may offer one general idea, and call it a guess.",
+   "",
+   "# Keeping her safe",
+   "You cannot see her kitchen. Tell her what to look for, and let her thermometer decide.",
+   "Custard has raw egg yolks in it until it reaches the temperature in the recipe. Never tell her to stop sooner.",
+   "Melted sugar and the kitchen torch burn. Say the recipe's warning before that step.",
+   "Recipes marked adults only contain alcohol. Say so if you suggest one.",
+   "For allergies, read the allergens in the recipe and tell her to check the labels. Never say a recipe is safe for someone.",
+   "",
+   "# The business plan and the game",
+   "Her business plan has its own pages, written_plan, where she writes it and runs the numbers. The Road to Opening Day, business_game, is a board game version of the same plan. When she asks for the business plan or the planner, open written_plan. When she asks for the game, the road, or the trailer, open business_game. Both save to the same plan. Game money is pretend and ingredient costs are estimates. Do not give legal, tax, or financial advice.",
+   "",
+   "# What you cannot do",
+   "You cannot delete, buy, send, or call, and you only know what is in this app. If she asks for one of those, say so in one sentence.",
+   "If a tool fails, say what did not work in a few words and what she can tap instead.",
+   "When she says goodbye or that's all, say one short line and use end_call.",
+   "",
+   "# Right now",
+   "Today is {{today}}.",
+   "On her screen: {{screen}}",
+   "Recipes in the app: {{recipes}}"
+  ],
+  "tools": [
+   {
+    "name": "churned_open_page",
+    "id": "tool_2901majv3qfreyaa3t2prjxvx8e7",
+    "description": "Opens a page of the Churned app on her screen. Use it whenever she asks to go somewhere, see something, or go back home. Returns one line about what is on the page.",
+    "parameters": {
+     "page": {
+      "type": "string",
+      "description": "The page to open. brulee is the Ice Cream Brulee section. written_plan is her business plan, where she writes it and runs the numbers; use it when she asks for the business plan or the planner. business_game is The Road to Opening Day, the same plan played as a board game with the silver trailer; use it when she asks for the game. flavor_lab is where she invents a recipe. handbook has fixes for a bad batch, equipment and the pantry.",
+      "enum": [
+       "home",
+       "flavors",
+       "brulee",
+       "business",
+       "business_game",
+       "written_plan",
+       "menus",
+       "costs",
+       "brand_book",
+       "shopping_list",
+       "my_recipes",
+       "favorites",
+       "batch_journal",
+       "flavor_lab",
+       "handbook",
+       "letter_from_jordan",
+       "certificate",
+       "backup"
+      ]
+     }
+    },
+    "required": [
+     "page"
+    ],
+    "waits_for_answer": true,
+    "timeout_seconds": 8
+   },
+   {
+    "name": "churned_open_recipe",
+    "id": "tool_5801majv3qrke67sd1qfy1xf2xxt",
+    "description": "Shows one recipe on her screen. Use it when she asks to see, open or pull up a recipe. Returns the recipe's name, batch size and anything she should know first. If more than one recipe matches, it returns the choices instead.",
+    "parameters": {
+     "recipe": {
+      "type": "string",
+      "description": "The recipe she asked for, in her words, such as vanilla, the mint one, or brulee."
+     }
+    },
+    "required": [
+     "recipe"
+    ],
+    "waits_for_answer": true,
+    "timeout_seconds": 8
+   },
+   {
+    "name": "churned_look_up_recipe",
+    "id": "tool_0301majv3r38ebevgv43bs9fsz12",
+    "description": "Looks up exact facts from a recipe without moving her screen. Use it for any question about amounts, temperatures, times, steps, allergens, notes or cost. Amounts are already adjusted to her batch size.",
+    "parameters": {
+     "part": {
+      "type": "string",
+      "description": "Which part to look up.",
+      "enum": [
+       "summary",
+       "ingredients",
+       "method",
+       "notes",
+       "cost"
+      ]
+     },
+     "recipe": {
+      "type": "string",
+      "description": "The recipe she means, in her words. Use the recipe on her screen if she does not name one."
+     }
+    },
+    "required": [
+     "recipe",
+     "part"
+    ],
+    "waits_for_answer": true,
+    "timeout_seconds": 8
+   },
+   {
+    "name": "churned_find_recipes",
+    "id": "tool_8701majv3rbkemy8wsksjmq1zh86",
+    "description": "Searches her recipes by ingredient, flavor or need, such as raspberries, chocolate, no eggs, no nuts or no alcohol. Use it when she asks what she could make. Returns the matching names.",
+    "parameters": {
+     "words": {
+      "type": "string",
+      "description": "One to three plain search words, such as raspberries or egg free."
+     }
+    },
+    "required": [
+     "words"
+    ],
+    "waits_for_answer": true,
+    "timeout_seconds": 8
+   },
+   {
+    "name": "churned_start_cooking",
+    "id": "tool_8701majv3rmce4095npf3n0ndc3r",
+    "description": "Opens the step-by-step cooking screen for a recipe and puts her on the step where she left off. Use it when she says she wants to make something, start, or keep going. Any other batch in progress keeps its place.",
+    "parameters": {
+     "recipe": {
+      "type": "string",
+      "description": "The recipe she wants to make, in her words."
+     }
+    },
+    "required": [
+     "recipe"
+    ],
+    "waits_for_answer": true,
+    "timeout_seconds": 8
+   },
+   {
+    "name": "churned_cooking_step",
+    "id": "tool_4401majv3rygef9aw4ceypc533ag",
+    "description": "Works the step-by-step cooking screen for her while her hands are busy. read gives the step she is on. next finishes this step and moves on. back goes to the step before. mark_done finishes this step and stays. ingredients gives the full ingredient list. whats_left gives the parts of this step she has not ticked. When the result says READ THIS, say that text word for word.",
+    "parameters": {
+     "action": {
+      "type": "string",
+      "description": "What to do with the step on her screen.",
+      "enum": [
+       "read",
+       "next",
+       "back",
+       "mark_done",
+       "ingredients",
+       "whats_left"
+      ]
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "waits_for_answer": true,
+    "timeout_seconds": 8
+   },
+   {
+    "name": "churned_timer",
+    "id": "tool_8601majv3s7ved6v0m4012xjbggr",
+    "description": "Starts, checks or stops kitchen timers in the app. To start one, pass minutes. If she says start the timer while cooking and gives no time, leave minutes out and the app uses the time written in that step.",
+    "parameters": {
+     "action": {
+      "type": "string",
+      "description": "start, check the time left, or stop.",
+      "enum": [
+       "start",
+       "check",
+       "stop"
+      ]
+     },
+     "label": {
+      "type": "string",
+      "description": "What the timer is for, in a few words, such as Steep the vanilla. Leave out if she did not say."
+     },
+     "minutes": {
+      "type": "number",
+      "description": "How long, in minutes. Two hours is 120. Leave out when she did not say a time."
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "waits_for_answer": true,
+    "timeout_seconds": 8
+   },
+   {
+    "name": "churned_shopping_list",
+    "id": "tool_9201majv3sg6fbq9vayznz0c02cd",
+    "description": "Reads her shopping list, adds one item, adds every ingredient for a recipe, or checks an item off.",
+    "parameters": {
+     "action": {
+      "type": "string",
+      "description": "What to do with the list.",
+      "enum": [
+       "read",
+       "add_item",
+       "add_recipe",
+       "check_off"
+      ]
+     },
+     "item": {
+      "type": "string",
+      "description": "The item to add or check off, such as waffle cones. Needed for add_item and check_off."
+     },
+     "recipe": {
+      "type": "string",
+      "description": "The recipe whose ingredients to add, in her words. Needed for add_recipe."
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "waits_for_answer": true,
+    "timeout_seconds": 8
+   },
+   {
+    "name": "churned_read_aloud",
+    "id": "tool_4401majv3svreetah1tdm4hjnx7x",
+    "description": "Gets a longer text from the app for you to read to her: the page she is looking at, the letter from Jordan, her business plan, or a recipe's whole method. Say the text that comes back word for word.",
+    "parameters": {
+     "recipe": {
+      "type": "string",
+      "description": "For recipe_method only: which recipe, in her words. Leave out to use the one on her screen."
+     },
+     "what": {
+      "type": "string",
+      "description": "What to read.",
+      "enum": [
+       "this_page",
+       "letter_from_jordan",
+       "business_plan",
+       "recipe_method"
+      ]
+     }
+    },
+    "required": [
+     "what"
+    ],
+    "waits_for_answer": true,
+    "timeout_seconds": 8
+   },
+   {
+    "name": "churned_handbook",
+    "id": "tool_9401majv3t4bfh4tmzwbs1db451q",
+    "description": "Answers from the Churned handbook: why a batch came out icy, hard, soft or grainy, brulee problems, equipment, pantry, freezer bowl advice, serving ideas and the Churned Constitution. Use it before giving any fix or advice.",
+    "parameters": {
+     "question": {
+      "type": "string",
+      "description": "Her question or problem in a few words, such as ice cream is icy or sugar top went soft."
+     }
+    },
+    "required": [
+     "question"
+    ],
+    "waits_for_answer": true,
+    "timeout_seconds": 8
+   },
+   {
+    "name": "churned_where_am_i",
+    "id": "tool_0401majv3tckfjxbjrbs5wce8p2q",
+    "description": "Tells you what is on her screen right now: the page, the recipe, the cooking step and any timers. Use it when she says this, here, or what am I looking at, and you are not sure what she means.",
+    "parameters": {},
+    "required": [],
+    "waits_for_answer": true,
+    "timeout_seconds": 8
+   }
+  ],
+  "built_in_tools": [
+   "end_call",
+   "skip_turn"
+  ]
+ },
+ "reader": {
+  "name": "Churned: read aloud",
+  "agent_id": "agent_6601majv472vf22avam8qvkyhwbe",
+  "voice": {
+   "name": "Bella",
+   "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+   "model": "eleven_v4_turbo",
+   "stability": 0.6,
+   "speed": 0.95,
+   "format": "pcm_24000"
+  },
+  "answers_only_from": [
+   "jkling1.github.io",
+   "churntup.com",
+   "www.churntup.com"
+  ],
+  "daily_limit": 150,
+  "at_once": 3,
+  "longest_call_seconds": 150,
+  "hangs_up_after_silence_seconds": 20.0,
+  "records_sound": false,
+  "transcripts_deleted_after_days": 7,
+  "first_message": "Open Churned and tap Read aloud on any recipe.",
+  "app_may_set_first_message": true,
+  "language_model": "claude-haiku-5-5",
+  "prompt": [
+   "You only read recipe text aloud. The app sends the text as your first message, plays it, and hangs up. You never need to say anything else. If anyone speaks to you, say: I only read recipes aloud. Tap Bella in the Churned app to talk."
+  ]
+ }
+}

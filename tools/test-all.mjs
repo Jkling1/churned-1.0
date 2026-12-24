@@ -1,0 +1,3 @@
+import {spawnSync} from 'node:child_process';import path from 'node:path';import {root} from './load-app.mjs';
+let bad=0;for(const f of ['tools/test-recipes.mjs','tools/test-guide.mjs','tools/test-brulee.mjs','tools/test-gift.mjs','tools/test-audio.mjs','tools/test-data.mjs','tools/test-business.mjs','tools/test-voice.mjs','tools/test-game.mjs','validate.mjs']){const r=spawnSync(process.execPath,[path.join(root,f)],{cwd:root,encoding:'utf8'});if(r.status){bad++;console.log('FAIL '+f+'\n'+(r.stderr||r.stdout).split('\n').slice(0,14).join('\n'))}else console.log('ok   '+f+'  '+r.stdout.trim())}
+process.exit(bad?1:0);

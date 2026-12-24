@@ -1,0 +1,28 @@
+/* Bella: a powder-blue scoop sitting in the middle of the tab bar, and a small panel while she's on the line. */
+.nav{grid-template-columns:repeat(2,minmax(0,1fr)) 68px repeat(2,minmax(0,1fr))}
+.nav .ask{position:relative;display:block;border-radius:34px;color:inherit}
+.nav .ask .b-orb{position:absolute;left:50%;bottom:-3px;width:78px;transform:translateX(-50%);filter:drop-shadow(0 5px 0 rgba(40,14,0,.28));transition:transform .3s var(--spring)}
+.nav .ask:active .b-orb{transform:translateX(-50%) translateY(5px) scale(.96)}.nav .ask:focus-visible{outline-color:var(--sky);outline-offset:6px;border-radius:40px}
+.b-orb{display:block}.b-orb svg{display:block;width:100%;height:auto;overflow:visible}
+.ask.on .b-orb{animation:bobble 1.500s ease-in-out infinite}@keyframes bobble{50%{transform:translateX(-50%) translateY(-5px)}}
+@media(max-width:350px){.nav{grid-template-columns:repeat(2,minmax(0,1fr)) 58px repeat(2,minmax(0,1fr))}.nav a{font-size:11px;letter-spacing:-.01em}.nav .ask .b-orb{width:68px}}
+.b-hi{display:flex;align-items:center;gap:14px;margin-bottom:6px}.b-hi .b-orb{width:84px;flex:none;margin:-6px 0 0 -6px}.b-hi h2{margin:0;padding:0;font-size:36px}
+/* on the line */
+.bella{--lv:0;position:fixed;z-index:46;left:50%;transform:translateX(-50%);bottom:calc(100px + var(--sb)*.62);width:min(calc(100% - 24px),520px);display:flex;align-items:center;gap:6px;background:var(--milk);color:var(--choc);border-radius:34px;padding:10px 12px 10px 10px;box-shadow:0 0 0 3px var(--sky),0 16px 34px -10px rgba(60,22,0,.5);animation:bellaup .4s cubic-bezier(.2,1.2,.4,1)}
+@keyframes bellaup{from{transform:translate(-50%,40px);opacity:0}}
+.bella .b-orb{width:58px;flex:none;transform:scale(calc(1 + var(--lv)*.22));transform-origin:50% 90%}
+.bella[data-s=calling] .b-orb,.bella[data-s=thinking] .b-orb{animation:ponder 1s ease-in-out infinite}@keyframes ponder{50%{transform:translateY(-5px) rotate(5deg)}}
+.bella[data-s=talking]{box-shadow:0 0 0 3px var(--pink),0 16px 34px -10px rgba(60,22,0,.5)}.bella[data-s=talking] .b-orb{--sky:var(--pink)}.bella[data-s=muted]{box-shadow:0 0 0 3px #DDBE93,0 16px 34px -10px rgba(60,22,0,.5)}.bella[data-s=muted] .b-orb{--sky:#EFE1C8}
+.b-txt{flex:1;min-width:0;padding:0 4px}.b-txt b{display:block;font:600 16px/1.2 var(--fd)}.b-txt p{margin:2px 0 0;font-weight:600;font-size:15.500px;line-height:1.28;color:#6A3A1D;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.bella .btn.sm{padding:8px 16px;min-width:64px}
+body.talking #app{padding-bottom:calc(214px + var(--sb))}body.full.talking .bella{bottom:calc(98px + var(--sb)*.75)}body.full.talking #app{padding-bottom:0}body.talking .g-sheet{padding-bottom:130px}
+body.talking .tdock{bottom:calc(196px + var(--sb)*.62)}body.full.talking .tdock{bottom:auto}
+/* the guide: a scoop up top, a speaker beside the step */
+.g-top .askb{color:var(--choc)}.g-top .askb .b-orb{width:40px}.g-top .askb.on{background:rgba(255,255,255,.55)}
+.g-hd{display:flex;align-items:flex-start;gap:12px}.g-hd h2{flex:1}.g-hear{background:var(--sky);width:52px;height:52px;flex:none;margin-top:-6px}.g-hear.on{background:var(--pink);animation:saying 1.200s ease-in-out infinite}@keyframes saying{50%{box-shadow:0 0 0 7px rgba(253,126,170,.28)}}
+.steps li.reading{background:var(--ice);border-radius:26px;box-shadow:0 0 0 12px var(--ice)}
+@media(min-width:900px){body.full.talking .bella{left:auto;right:40px;transform:none;animation:none}}
+@media(orientation:landscape) and (max-height:560px){.nav .ask .b-orb{width:64px}.bella{bottom:calc(84px + var(--sb)*.4)}body.full.talking .bella{bottom:calc(10px + var(--sb)*.5);left:max(10px,env(safe-area-inset-left,0px));right:auto;transform:none;animation:none;width:max(300px,calc(40% - 20px))}body.full.talking .bella .b-txt p{-webkit-line-clamp:2}.g-hear{width:44px;height:44px}}
+@media(orientation:landscape) and (max-height:560px) and (max-width:760px){body.full.talking .bella{width:calc(40% - 14px)}body.full.talking .bella .b-orb{display:none}}
+@media(prefers-reduced-motion:reduce){.bella,.bella .b-orb,.ask.on .b-orb,.g-hear.on{animation:none!important}}
+@media print{.bella{display:none!important}}

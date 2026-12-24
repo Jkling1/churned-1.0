@@ -1,0 +1,8 @@
+{
+  "name": "churned-voice-build",
+  "private": true,
+  "description": "Only needed to rebuild dist/voice/elevenlabs.js. Churned itself has no build step.",
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "@elevenlabs/client": "1.39.2", "esbuild": "0.28.2" }
+}
