@@ -67,6 +67,8 @@ const I={
 const icon=(name,size=24)=>I[name].replace('width="24" height="24"',`width="${size}" height="${size}"`);
 
 /* ============ persistence (IndexedDB + localStorage mirror) ============ */
+/* Who the shop belongs to. The gift pages are from Jordan, so those still say Mom. */
+const OWNER='Sean';
 const KEY='churned.state.v1';
 const OPENED='churned.christmas.2026.opened', FINISHED='churned.christmas.2026.finished';
 const DEF=()=>({v:1,onb:false,fav:[],recent:[],custom:{},batches:[],checks:{},scale:{},shop:{items:[],checked:{},srcs:{}},session:null,parked:{},timers:[],tested:[],prefs:{c:true,tip:false,notif:false,chime:false},founding:null,
@@ -94,10 +96,12 @@ async function load(){
  if(!pick){try{const old=localStorage.getItem(OLD_KEY);if(old){pick=legacyState(JSON.parse(old));delete pick.gift;S=migrate(pick);pick=S;flush();}}catch(e){console.warn('Could not import previous Churned data',e);}}
  if(!idb.db&&!b){try{localStorage.setItem('churned.probe','1')}catch(e){mem=true}}
  S=migrate(pick);
+ /* whatever she was in the middle of writing */
+ const w=obj(S.wip),x=obj(w.bf),y=obj(w.lab);if(typeof x.rid==='string'){x.sub=obj(x.sub);x.photos=Array.isArray(x.photos)?x.photos:[];BF=x}if(y.d&&Array.isArray(y.d.rows)&&Array.isArray(y.d.steps)&&(!y.id||S.custom[y.id]))LAB=y;
 }
 let saveT=null;
 function save(){clearTimeout(saveT);saveT=setTimeout(flush,250)}
-function flush(){clearTimeout(saveT);S.savedAt=Date.now();
+function flush(){clearTimeout(saveT);S.savedAt=Date.now();S.wip=BF||LAB?{bf:BF,lab:LAB}:null;
  if(idb.db)idb.set('state',S).catch(()=>{});
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){ /* photos may exceed quota; IndexedDB keeps the full copy */ }}
 
