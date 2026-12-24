@@ -30,6 +30,15 @@ async function gift(p,{swipe=true}={}){
  await p.click('text=Start making');await p.waitForFunction(()=>location.hash==='#quick-vanilla');await p.waitForTimeout(700)}
 async function cook(p,upto=13){for(;;){const i=(await S(p)).session.i;if(i>=upto-1)break;ok(await wide(p)<=0,'step '+(i+1)+' fits');const g=await p.locator('#gobtn').getAttribute('data-act');if(g!=='next')await p.click('#gobtn');await p.click('#gobtn');await p.waitForTimeout(80)}}
 const cracks=p=>p.locator('.cr').getAttribute('data-n');
+/* every other recipe, tapped through line by line, from the counter to the cherry */
+async function everyRecipe(p){const ids=await p.evaluate(()=>RECIPES.filter(r=>r.steps&&!['vanilla','brulee'].includes(r.id)).map(r=>r.id));
+ await p.evaluate(()=>{window.__heard={};const was=SOUNDS;for(const k of Object.keys(was)){const f=was[k];was[k]=n=>{__heard[k]=(__heard[k]||0)+1;return f(n)}}});
+ for(const id of ids){await p.evaluate(x=>{S.session=null;delete S.parked[x];startSession(x);location.hash='cook-'+x},id);await p.waitForFunction(x=>document.querySelector('.guide')?.dataset.step===x+'/0',id);
+  const n=await p.locator('.guide [data-chk]').count();ok(await p.locator('.sc-pantry .it').count()===n&&await p.locator('.sc-pantry .it.on').count()===0,id+' lays out its ingredients');await p.evaluate(()=>document.querySelectorAll('.guide [data-chk]').forEach(x=>x.click()));ok(await p.locator('.sc-pantry .it.on').count()===n,id+' lights them up');
+  const N=await p.evaluate(x=>cookSteps(R(x)).length,id);for(let i=0;i<N-1;i++){ok(await wide(p)<=0,id+' step '+(i+1)+' fits');const c=await p.locator('.act').count();ok(i===0||c>0);for(let k=0;k<c;k++)await p.evaluate(k=>document.querySelectorAll('.act')[k].click(),k);ok(await p.locator('#gobtn').getAttribute('data-act')==='next',id+' step '+(i+1)+' completes');await p.evaluate(()=>document.querySelector('#gobtn').click())}
+  await p.waitForSelector('.finish')}
+ await p.click('.fin-a .btn');const h=await p.evaluate(()=>__heard);for(const k of ['check','ready','done','next','yay'])ok(h[k]>0,'she hears '+k);
+ await p.evaluate(()=>{S.prefs.sound=false;__heard={};S.session=null;location.hash='flavors'});await p.waitForTimeout(150);await p.locator('.nav a').first().click();ok(!Object.keys(await p.evaluate(()=>__heard)).length,'the switch turns them off');await p.evaluate(()=>{S.prefs.sound=true;S.made={};S.checks={};S.parked={};save()});console.log(ids.length+' more recipes ok, with sounds')}
 async function brulee(p){await p.evaluate(()=>{location.hash='home'});await p.waitForSelector('.b-card');await p.click('.b-card');await p.waitForSelector('.bh');ok(await wide(p)<=0,'brûlée section fits');
  for(const [n,say] of [['1','Again.'],['2','One more.'],['3','That’s the sound.']]){await p.click('.cr');ok(await cracks(p)===n&&(await p.textContent('#crack-say'))===say,'tap '+n)}await p.click('.cr');ok(await cracks(p)==='3','a fourth tap changes nothing');
  await p.click('.bh-go [data-act=cook]');await p.waitForSelector('.guide');ok((await p.textContent('.g-meta')).includes('Ice Cream Brûlée'));const N=await p.evaluate(()=>cookSteps(R('brulee')).length);
@@ -119,6 +128,7 @@ for(const [w,h] of only?[]:[[375,667],[430,932],[390,844],[1280,820]]){
  /* invent a recipe */
  await p.evaluate(()=>{location.hash='lab'});await p.fill('#lab-title','Snow Day');await p.click('text=Next: pick a base');await p.click('[data-act=tpl][data-k=eggless]');await p.click('text=Next: ingredients');await p.click('text=Next: method');await p.click('text=Next: the look');await p.locator('.colors button').nth(6).click();await p.click('text=Next: review');await p.click('text=Save my recipe');await p.waitForFunction(()=>/^#r-p/.test(location.hash));ok((await p.textContent('h1')).includes('Snow Day'));await p.click('text=Start making');await p.waitForSelector('.guide');ok((await p.textContent('.g-meta')).includes('Snow Day'));await p.click('[data-act=exitcook]');
  /* the brûlée: crack it, make it, finish it, put it on a menu, invent another */
+ await everyRecipe(p);
  await brulee(p);
  /* menu and plan */
  await p.evaluate(()=>{location.hash='menus'});await p.waitForTimeout(80);await p.click('[data-act=newmenu][data-k=summer]');await p.waitForSelector('#mn');await p.fill('#mn','Porch Party');ok((await p.textContent('#mprev')).includes('Porch Party'));await p.locator('.fpick button',{hasText:'Snow Day'}).click();ok((await p.textContent('#mprev')).includes('Snow Day'));await p.click('text=Show full screen');await p.waitForSelector('.bfull');ok(await wide(p)<=0);await p.click('.bx');await p.waitForSelector('#mn');

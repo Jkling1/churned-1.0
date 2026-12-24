@@ -247,7 +247,7 @@ const NUTS=['Pistachios','Hazelnuts','Pecans','Walnuts','Peanuts','Almonds'];
 function collName(r){return isCustom(r)?(r.collLabel||'My Creations'):COLLECTIONS[r.coll]?.name||''}
 function equipFor(r){if(isBru(r))return BRU_EQUIP;const e=[...EQUIP.base];(r.extra||[]).forEach(k=>{if(EQUIP[k]&&!e.includes(EQUIP[k]))e.splice(5,0,EQUIP[k])});return e}
 /* Eight to a batch, or however many she says hers makes. */
-const bruCount=(r,f)=>Math.max(1,Math.round((isCustom(r)&&parseInt(r.yieldText)||8)*f));
+const bruCount=(r,f)=>Math.max(1,Math.round((isCustom(r)&&parseInt(r.yieldText)||4)*f));
 const factorLabel=f=>f===0.5?'Half batch':f===1?'Full batch':f===2?'Double batch':frac(f)+'× batch';
 const batchesFor=id=>S.batches.filter(b=>b.rid===id).sort((a,b)=>b.n-a.n);
 const yolkCount=g=>{const n=Math.round(g/18);return n<1?'':`about ${n} large`};
@@ -328,7 +328,7 @@ const safeImg=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za
 
 /* ============ sprinkles ============ */
 let sprk=null;
-function sprinkle(x,y,n=70,o={}){if(REDUCED())return;
+function sprinkle(x,y,n=70,o={}){snd('sprinkle',Math.min(30,8+Math.round(n/6)));if(REDUCED())return;
  let c=$('#sprk');if(!c){c=document.createElement('canvas');c.id='sprk';c.setAttribute('aria-hidden','true');document.body.appendChild(c)}
  const dpr=Math.min(2,window.devicePixelRatio||1),w=innerWidth,h=innerHeight;c.width=w*dpr;c.height=h*dpr;const g=c.getContext('2d');if(!g)return;g.scale(dpr,dpr);
  const cols=o.colors||['#FD7EAA','#FFFFFF','#6FC1F2','#562302','#F63A6D','#EBAD67'];

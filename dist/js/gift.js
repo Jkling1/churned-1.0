@@ -74,7 +74,7 @@ function splashView(){return {full:true,bg:GIFT_BG[0],html:`<button class="gp sp
 
 function mountGift(n){S.gift.page=n;save();
  if(n===1)mountPresent();if(n===3)mountPad();
- if(n===4&&!mountGift.cheered){mountGift.cheered=true;setTimeout(()=>{sprinkle(innerWidth*.5,innerHeight*.2,110,{power:15,spread:3.400,width:innerWidth*.6})},260)}
+ if(n===4&&!mountGift.cheered){mountGift.cheered=true;setTimeout(()=>{snd('yay');sprinkle(innerWidth*.5,innerHeight*.2,110,{power:15,spread:3.400,width:innerWidth*.6})},260)}
  const h=$('.gp h1');if(h)h.focus({preventScroll:true})}
 
 /* Unwrapping: the ribbon follows her finger; a tap or the keyboard works too. */
@@ -82,7 +82,7 @@ const PULL=32;
 function mountPresent(){const p=$('#present'),svg=$('.gbox',p);let drag=null,opening=false;
  const pt=e=>{const m=svg.getScreenCTM?.();if(!m)return {x:160,y:90};return {x:(e.clientX-m.e)/m.a,y:(e.clientY-m.f)/m.d}};
  const relax=()=>{p.classList.remove('dragging');p.style.removeProperty('--pull');$('.g-pull',p).setAttribute('d','')};
- const unwrap=()=>{if(opening)return;opening=true;relax();p.classList.add('opening');helloStop();
+ const unwrap=()=>{if(opening)return;opening=true;relax();p.classList.add('opening');helloStop();snd('unwrap');
   if(!REDUCED())setTimeout(()=>sprinkleFrom(p,90,{power:14,spread:2.600}),300);
   setTimeout(()=>{if(giftPage(route())===1)goGift(2,p)},REDUCED()?0:1500)};
  p.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||opening)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY}});
@@ -92,7 +92,7 @@ function mountPresent(){const p=$('#present'),svg=$('.gbox',p);let drag=null,ope
  p.addEventListener('pointerup',e=>end(e));p.addEventListener('pointercancel',e=>end(e,true));p.addEventListener('lostpointercapture',e=>end(e,true));
  p.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();unwrap()})}
 
-function flipSign(b){const f=$('#shopf');if(!f||f.dataset.open)return;f.dataset.open='1';b.setAttribute('aria-label','Open');
+function flipSign(b){const f=$('#shopf');if(!f||f.dataset.open)return;f.dataset.open='1';b.setAttribute('aria-label','Open');snd('bell');
  $('#flip-hint').textContent='You’re open for business.';setTimeout(()=>sprinkleFrom(b,50,{power:10,spread:3}),420);
  setTimeout(()=>{const m=$('#meet');if(!m)return;m.hidden=false;m.classList.add('arrive')},REDUCED()?0:1500)}
 
@@ -107,14 +107,14 @@ function mountPad(){const c=$('#pad');if(!c)return;const g=c.getContext('2d');pa
  const up=e=>{if(e.pointerId!==id)return;id=null;S.sig={s:padStrokes.slice(0,60)};save();ui()};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
  padStrokes.redraw=()=>{draw();ui()};draw();ui()}
 function unsign(){S.sig=null;save();if(padStrokes){padStrokes.length=0;padStrokes.redraw()}}
-function makeOfficial(b){if(!S.sig){goGift(4,b);return}
+function makeOfficial(b){if(!S.sig){snd('open');goGift(4,b);return}
  if(S.gift.sealed){goGift(4,b);return}
- S.gift.sealed=true;save();b.disabled=true;const w=$('.seal-w');w.classList.add('set','stamp');setTimeout(()=>goGift(4,w),REDUCED()?0:1150)}
+ S.gift.sealed=true;save();b.disabled=true;snd('stamp');const w=$('.seal-w');w.classList.add('set','stamp');setTimeout(()=>goGift(4,w),REDUCED()?0:1150)}
 
 function addQuality(b){if(b.dataset.in)return;b.dataset.in='1';const q=$('#qin'),n=$$('.q[data-in]',q).length,bw=$('.qbowl',q).getBoundingClientRect(),r=b.getBoundingClientRect();
  b.style.setProperty('--dx',(bw.left+bw.width/2-r.left-r.width/2)+'px');b.style.setProperty('--dy',(bw.top+bw.height*.3-r.top-r.height/2)+'px');b.setAttribute('aria-pressed','true');
  q.style.setProperty('--n',n);q.classList.remove('bump');void q.offsetWidth;q.classList.add('bump');
- const left=QUALITY.length-n;$('#q-hint').textContent=left?`${SMALLWORDS(left)[0].toUpperCase()+SMALLWORDS(left).slice(1)} to go.`:'That’s it. That’s the whole secret.';
+ const left=QUALITY.length-n;snd('plop',n);$('#q-hint').textContent=left?`${SMALLWORDS(left)[0].toUpperCase()+SMALLWORDS(left).slice(1)} to go.`:'That’s it. That’s the whole secret.';
  if(!left)setTimeout(()=>{q.classList.add('done');setTimeout(()=>sprinkleFrom($('.qscoop'),60,{power:10,spread:2.800}),380)},520)}
 
 /* Jordan's recorded hello plays only when tapped, and only if the recording is in the build. */

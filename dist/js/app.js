@@ -71,7 +71,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest?.('[data-a
  case 'bellaend':bellaEnd();break;
  case 'bellamute':bellaMute();break;
  case 'readmethod':readMethod(el);break;
- case 'tex':{const ss=S.session,k=+el.dataset.k,g=guideStep(R(ss.rid),ss.i),[,say,,does]=texOf(g).list[k];(ss.tex=ss.tex||{})[ss.i]=k;save();$$('.tx button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('#tex-m').textContent=say;const n=does==='last'?g.acts.length-1:does;if(n>=0&&g.v&&!doneActs(ss,ss.i).includes(n))doAct(n);break}
+ case 'tex':{const ss=S.session,k=+el.dataset.k,g=guideStep(R(ss.rid),ss.i),[,say,,does]=texOf(g).list[k];(ss.tex=ss.tex||{})[ss.i]=k;save();$$('.tx button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('#tex-m').textContent=say;const n=does==='last'?g.v?.soft??g.acts.length-1:does;snd(n>=0?'right':'tap');if(n>=0&&g.v&&!doneActs(ss,ss.i).includes(n))doAct(n);break}
  case 'tmr':{const ss=S.session,g=guideStep(R(ss.rid),ss.i),key=ss.rid+'/'+ss.i,t=timerFor(key),k=el.dataset.a;unlockAudio();if(k==='start')addTimer(R(ss.rid).title+', '+g.timerLabel.toLowerCase(),g.timer,key);else if(t){if(k==='more')tAct(t.id,'plus'),tAct(t.id,'resume');else tAct(t.id,k==='clear'?'del':k)}refreshStepTimer();tick();break}
  case 'cherry':topIt();break;
  /* brûlée */
@@ -108,7 +108,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest?.('[data-a
  case 'newlab':LAB=null;break;
  case 'labstep':LAB.step=Math.min(6,Math.max(1,LAB.step+ +el.dataset.d));render();scrollTo(0,0);break;
  case 'tpl':{const has=LAB.d.rows.some(r=>!r._concept)||LAB.d.steps.length;if(has&&!(await ask({title:'Replace ingredients and method?',body:'Picking a base replaces the ingredients and steps you have so far.',ok:'Replace'})))return;applyTpl(el.dataset.k);render(true);toast(el.dataset.k==='blank'?'Blank slate':'Base added. Adjust anything.');break}
- case 'dup':{const v=$('#dupsel').value;if(!v){toast('Choose a recipe first');return}const r=R(v);if((LAB.d.rows.length||LAB.d.steps.length)&&!(await ask({title:'Replace ingredients and method?',body:`Copies ${esc(r.title)} into your recipe. The original stays the same.`,ok:'Copy it'})))return;const rows=toRows(r);LAB.d.rows=rows;LAB.d.steps=(r.steps||[]).map(s=>stepRow(s,rows));LAB.d.base=isBru(r)?r.base:'Based on '+r.title;if(isBru(r)&&LAB.d.yieldText==='≈ 1 quart')LAB.d.yieldText='8 ramekins';LAB.d.source=r.id;if(!LAB.d.allergens.length)LAB.d.allergens=r.allergens||[];LAB.d.alcohol=LAB.d.alcohol||!!r.alcohol;render(true);toast('Copied');break}
+ case 'dup':{const v=$('#dupsel').value;if(!v){toast('Choose a recipe first');return}const r=R(v);if((LAB.d.rows.length||LAB.d.steps.length)&&!(await ask({title:'Replace ingredients and method?',body:`Copies ${esc(r.title)} into your recipe. The original stays the same.`,ok:'Copy it'})))return;const rows=toRows(r);LAB.d.rows=rows;LAB.d.steps=(r.steps||[]).map(s=>stepRow(s,rows));LAB.d.base=isBru(r)?r.base:'Based on '+r.title;if(isBru(r)&&LAB.d.yieldText==='≈ 1 quart')LAB.d.yieldText='4 ramekins';LAB.d.source=r.id;if(!LAB.d.allergens.length)LAB.d.allergens=r.allergens||[];LAB.d.alcohol=LAB.d.alcohol||!!r.alcohol;render(true);toast('Copied');break}
  case 'radd':LAB.d.rows.push({id:uid('i'),name:'',amt:'',unit:'g',group:'Flavoring',opt:false,note:''});render(true);setTimeout(()=>{const x=$$('[data-k="name"]');x[x.length-1]?.focus()},50);break;
  case 'rdel':LAB.d.rows.splice(+el.dataset.k,1);render(true);break;
  case 'rmv':{const k=+el.dataset.k,d=+el.dataset.d,r=LAB.d.rows;if(r[k+d]){[r[k],r[k+d]]=[r[k+d],r[k]];render(true)}break}
@@ -157,14 +157,14 @@ document.addEventListener('click',async e=>{const el=e.target.closest?.('[data-a
 /* ---------- typing, sliding, ticking ---------- */
 document.addEventListener('change',async e=>{const t=e.target,rid=(/^#(?:r|cook|quick)-(.+)$/.exec(location.hash)||[])[1];
  if(t.dataset.chk&&rid){S.checks[rid]=S.checks[rid]||{};if(t.checked)S.checks[rid][t.dataset.chk]=true;else delete S.checks[rid][t.dataset.chk];save();
-  if($('.guide')){paintPrep();const g=gotOf(R(rid)),ss=S.session;if(g.got===g.all)ss.quickDone={...ss.quickDone,[ss.i]:true};else if(quickComplete(ss,ss.i)){const q={...ss.quickDone};delete q[ss.i];ss.quickDone=q}ss.at=Date.now();save();paintStep()}
-  else{const r=R(rid),tot=ingList(r).length,got=ingList(r).filter(i=>S.checks[rid][i.id]).length,pg=$('#pg'),pt=$('#pgt');if(pg)pg.style.width=(got/tot*100)+'%';if(pt)pt.textContent=`${got} of ${tot} ready`}}
- else if(t.id==='th-r'){onThermo(t,true);const ss=S.session,g=guideStep(R(ss.rid),ss.i);if($('#thermo').dataset.s==='ok'&&g.v&&!doneActs(ss,ss.i).includes(g.acts.length-1))doAct(g.acts.length-1)}
+  if($('.guide')){paintPrep();const g=gotOf(R(rid)),ss=S.session;snd(!t.checked?'uncheck':g.got===g.all?'ready':'check',g.got-1);if(g.got===g.all)ss.quickDone={...ss.quickDone,[ss.i]:true};else if(quickComplete(ss,ss.i)){const q={...ss.quickDone};delete q[ss.i];ss.quickDone=q}ss.at=Date.now();save();paintStep()}
+  else{const r=R(rid),tot=ingList(r).length,got=ingList(r).filter(i=>S.checks[rid][i.id]).length;snd(!t.checked?'uncheck':got===tot?'ready':'check',got-1);const pg=$('#pg'),pt=$('#pgt');if(pg)pg.style.width=(got/tot*100)+'%';if(pt)pt.textContent=`${got} of ${tot} ready`}}
+ else if(t.id==='th-r'){onThermo(t,true);const ss=S.session,g=guideStep(R(ss.rid),ss.i);if($('#thermo').dataset.s==='ok'&&g.v){const k=g.v.at??g.acts.length-1;if(!doneActs(ss,ss.i).includes(k))doAct(k)}}
  else if(t.dataset.shopchk){S.shop.checked[t.dataset.shopchk]=t.checked;save()}
  else if(t.dataset.shopf){const id=t.dataset.shopf;addToShop(id,+t.value,S.shop.srcs[id]?.only);render(true)}
  else if(t.dataset.eq!=null){S.prefs['eq'+t.dataset.eq]=t.checked;save()}
  else if(t.dataset.dress!=null){setPlan({dressed:t.checked});render(true)}
- else if(t.dataset.pref){S.prefs[t.dataset.pref]=t.checked;if(t.dataset.pref==='chime'&&t.checked){unlockAudio();chime()}if(t.dataset.pref==='awake'&&$('.guide'))keepAwake(t.checked);save()}
+ else if(t.dataset.pref){S.prefs[t.dataset.pref]=t.checked;if(t.dataset.pref==='sound'&&t.checked)snd('ready');if(t.dataset.pref==='chime'&&t.checked){unlockAudio();chime()}if(t.dataset.pref==='awake'&&$('.guide'))keepAwake(t.checked);save()}
  else if(t.dataset.open){const d={...planOf().done};if(t.checked)d[t.dataset.open]=true;else delete d[t.dataset.open];setPlan({done:d})}
  else if(t.dataset.bf!=null){BF[t.dataset.bf]=t.type==='checkbox'?t.checked:t.value}
  else if(t.dataset.lab){const k=t.dataset.lab;LAB.d[k]=k==='alcohol'?t.checked:t.value}

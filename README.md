@@ -107,7 +107,7 @@ The planner has everything it had before, plus a part for the team.
 
 Its section is `#brulee`, and everything about it is in `dist/js/brulee.js` and `dist/css/brulee.css`. The logo is redrawn as vector art from the picture you sent, so it stays sharp at any size and the glass can crack.
 
-The custard is Madagascar Vanilla Bean's, gram for gram, plus one 2-inch strip of orange zest. The raspberry sauce is Raspberry Ripple's. A full batch fills eight 4-ounce ramekins.
+The custard is Madagascar Vanilla Bean's, gram for gram, plus one 2-inch strip of orange zest. The raspberry sauce is Raspberry Ripple's. A full batch fills four 10-ounce ramekins about three-quarters full, and bakes for 50–60 minutes at 300°F. A note on the recipe gives the numbers for eight 4-ounce ones.
 
 Nobody has baked this exact recipe yet. The oven, water-bath and sugar steps follow published crème brûlée recipes, and other published custards made with part milk set at about this many yolks. Make one batch before you serve it to guests.
 
@@ -115,6 +115,7 @@ Nobody has baked this exact recipe yet. The oven, water-bath and sugar steps fol
 | --- | --- |
 | 300°F oven, 170-175°F middle, 1 teaspoon of sugar each, flame 2 inches away | [America's Test Kitchen](https://www.americastestkitchen.com/recipes/528-classic-creme-brulee) |
 | 5 yolks to about 3 cups of dairy, eight 4-ounce ramekins | [Sally's Baking](https://www.sallysbakingaddiction.com/creme-brulee/) |
+| 300°F, 55–60 minutes for deeper 7- to 8-ounce ramekins, 30 for shallow ones | [From A Chef's Kitchen](https://www.fromachefskitchen.com/classic-creme-brulee-two/) |
 | Orange zest steeped in the cream (4 whole oranges for a full orange flavor, so one strip is a hint) | [Fifteen Spatulas](https://www.fifteenspatulas.com/orange-scented-creme-brulee/) |
 | Brûlée that sets with half milk and half cream | [Pierre Hermé, translated](https://www.cuisinedaubery.com/pubaccess/pierrehermesvanillacremebrule.pdf) |
 | Edges set, middle jiggles | [Cook's Illustrated](https://www.americastestkitchen.com/cooksillustrated/how-tos/5557-knowing-when-puddings-and-custards-are-done) |
@@ -158,6 +159,8 @@ The voice checks talk to a stand-in for ElevenLabs (`tools/mock-voice.mjs`), so 
 | `dist/js/recipes.js` | Recipes and collections, copied from v34 |
 | `dist/js/gift.js` | The unwrapping, the certificate, the letter |
 | `dist/js/guide.js` | Step-by-step cooking, thermometer, timers |
+| `dist/js/steps.js` | The friendly steps and ingredient drawings for every other recipe |
+| `dist/js/sounds.js` | The little sounds, made on the phone, and taps she can feel where the phone allows it |
 | `dist/js/pages.js` | Home, flavors, recipes, journal, laboratory, shopping, handbook |
 | `dist/js/business.js` | Business plan, menus, costs, brand book |
 | `dist/js/brulee.js` | Ice Cream Brûlée: the logo, the recipe, its steps and pictures, its page |

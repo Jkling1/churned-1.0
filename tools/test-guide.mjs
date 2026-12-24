@@ -17,6 +17,15 @@ assert.match(step(12),/First scoop!/);assert.match(step(12),/href="#home" data-a
 /* the friendly wording keeps every number in the original method */
 const nums=t=>[...new Set(t.match(/\d+(?:–\d+)?/g)||[])];
 for(const [id,script] of Object.entries(a.SCRIPTS)){const r=a.RECIPES.find(x=>x.id===id);assert.equal([...Object.keys(script)].sort().join('|'),[...r.steps.map(s=>s.t)].sort().join('|'),id+' script and recipe disagree');for(const s of r.steps){const g=a.guideStep(r,a.cookSteps(r).findIndex(x=>x.t===s.t)),have=[...g.acts,g.say||'',g.tip||'',g.temp||'',s.warn||'',g.timer?String(g.timer):''].join(' ');for(const n of nums(s.x.replace(/\{[^}]+\}/g,'')))assert(have.includes(n),s.t+' lost '+n);for(const t of s.x.match(/\{[^}]+\}/g)||[])assert(have.includes(t),s.t+' lost '+t)}}
+/* every recipe goes through the same motions as the first batch, and says exactly what its own method says */
+const bag=t=>[...t.matchAll(/\{[^}]+\}/g)].map(m=>m[0]).sort().join(' ');let same=0;
+for(const x of a.RECIPES.filter(x=>x.steps)){a.cookSteps(x).forEach((s,i)=>{if(s.prep||s.enjoy)return;const g=a.guideStep(x,i),w=x.id+' / '+s.t;assert(g.v,w+' has no friendly version');assert(a.SCENE[g.scene],w+' has no picture');const all=[...g.acts,g.say||'',g.tip||'',g.temp||'',s.warn||'',g.timer?String(g.timer):''].join(' ');
+  for(const n of nums(s.x.replace(/\{[^}]+\}/g,'')))assert(all.includes(n),w+' lost '+n);assert.equal(bag(g.acts.join(' ')),bag(s.x),w+' amounts differ');assert.equal(g.timer,s.timer,w);assert.equal(g.warn,s.warn,w);if(s.temp)assert.equal(String(g.temp).replace(/\D/g,''),String(s.temp).replace(/\D/g,''),w);
+  if(g.v.tok)assert(g.v.tok.length>=g.acts.length,w);
+  if(g.v.soft!=null)assert.match(g.acts[g.v.soft],/soft serve/,w);for(const word of ['Optional','alcohol','heat','taste','separately'])if(word==='heat'&&/away from any heat/.test(s.x))assert(all.includes('away from any heat'),w);same++});
+ for(const t of Object.keys(a.STEPS[x.id]||{}))assert(x.steps.some(s=>s.t===t),x.id+' has a stray step '+t);
+ for(const i of a.ingList(x)){const c=a.iconFor(i.name).svg;assert(c.length>60&&!/undefined|NaN/.test(c),i.name+' has no drawing')}
+ const box=a.sceneSVG('pantry',x,a.ingList(x)[0].id);if(x.id!=='vanilla'&&x.id!=='brulee'){assert.equal((box.match(/data-i=/g)||[]).length,a.ingList(x).length,x.id+' is missing an ingredient on the counter');assert.equal((box.match(/class="it on"/g)||[]).length,1)}}
 a.read().session.f=2;assert.match(step(2),/800 g/);
 /* once the gift is finished, later batches end with recording */
 a.read().gift.done=true;assert.match(step(12),/Record this batch/);

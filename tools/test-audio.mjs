@@ -11,5 +11,7 @@ let have=0;for(const r of a.RECIPES){const id=r.id,page=()=>a.V.recipe(id).html;
 a.EXTRAS.voices=true;assert(a.V.about().html.includes('AI-generated voice'));a.EXTRAS.voices=false;
 const w=file('christmas/audio/christmas-welcome.mp3');if(fs.existsSync(w))assert(fs.statSync(w).size>10000);
 /* sound only ever starts from a tap */
-const src=['core','gift','guide','pages','business','brulee','gameart','game','voice','app'].map(f=>read('js/'+f+'.js')).join('\n');assert(!/<audio|autoplay/.test(src));assert.equal((src.match(/new Audio\(/g)||[]).length,2);
+const src=['core','sounds','steps','gift','guide','pages','business','brulee','gameart','game','voice','app'].map(f=>read('js/'+f+'.js')).join('\n');assert(!/<audio|autoplay/.test(src));assert.equal((src.match(/new Audio\(/g)||[]).length,2);
+/* the little sounds are made on the phone, and there is an off switch in both places */
+assert(!/https?:|\.mp3|setInterval/.test(read('js/sounds.js')));for(const k of ['tap','check','done','sprinkle','yay','bell','unwrap','smash'])assert.equal(typeof a.SOUNDS[k],'function');assert(a.V.about().html.includes('data-pref="sound"')&&read('js/guide.js').includes('data-pref="sound"'));
 console.log(`Audio rules passed. ${have===25?'All 25 recordings are here':have?have+' of 25 recordings are here':'The 25 recordings are not in this package, so the phone’s own voice reads the method'}.`);

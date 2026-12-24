@@ -1,12 +1,12 @@
 'use strict';
 /* Offline copy of Churned. VERSION is a fingerprint of every file below; run `node tools/stamp.mjs` after any change
    so phones that already have Churned pick up the new one. Paths are relative, so it works at a domain root or in a folder. */
-const VERSION='ff527f4b5fa2';
+const VERSION='e000d91f3fa7';
 const CACHE='churned-'+VERSION;
 const CORE=[
  'index.html','manifest.webmanifest',
  'css/churned.css','css/scenes.css','css/gift.css','css/guide.css','css/business.css','css/brulee.css','css/voice.css','css/game.css',
- 'js/recipes.js','js/legacy-data.js','js/recipe-voices.js','js/art.js','js/scenes.js','js/core.js','js/gift.js','js/guide.js','js/pages.js','js/business.js','js/brulee.js','js/gameart.js','js/game.js','js/voice.js','js/app.js',
+ 'js/recipes.js','js/legacy-data.js','js/recipe-voices.js','js/art.js','js/scenes.js','js/core.js','js/sounds.js','js/gift.js','js/guide.js','js/pages.js','js/business.js','js/brulee.js','js/steps.js','js/gameart.js','js/game.js','js/voice.js','js/app.js',
  'voice/elevenlabs.js','voice/resample.js',
  'fonts/fredoka.woff2','fonts/nunito.woff2',
  'img/storefront.webp','img/pint.webp','img/tub.webp','img/team.webp','img/trailer.webp','img/cart.webp','img/inside.webp','img/uniform.webp',

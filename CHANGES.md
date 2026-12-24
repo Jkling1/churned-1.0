@@ -1,3 +1,10 @@
+# What changed from v39 to v40
+
+- Little happy sounds when she taps: chimes for finished steps, notes that climb as she checks off ingredients, sprinkles, the shop bell, cracking glass and a cheer at the end. They are made on the phone, only start from a tap, and never play over the read-aloud voice. There is an off switch in the handbook and in the menu inside a recipe.
+- A tap she can feel on phones that let web apps do that. Newer iPhones do not.
+- Every recipe now goes through the same motions as the first batch: its own ingredients drawn on the counter, short lines to tap, and a picture that answers. The recipes themselves are unchanged, and a check compares every friendly step with the original.
+- Ice Cream Brûlée is written for four 10-ounce ramekins. It bakes for 50–60 minutes, with the first check at 45. The numbers for 4-ounce ramekins are in the notes.
+
 # What changed from v38 to v39
 
 - Bella is coming soon. The blue scoop stays in the tab bar and says so when tapped. Nothing contacts ElevenLabs, and the read-aloud buttons use the phone's own voice.
