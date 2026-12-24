@@ -1,0 +1,2 @@
+/* Recorded methods (Bella, an AI-generated voice from ElevenLabs). The MP3s live in audio/recipes/. */
+globalThis.CHURNED_RECIPE_VOICES=Object.fromEntries('vanilla chocolate strawberry mint cookies pistachio hazelnut espresso caramel stracciatella cherry raspberry blueberry lemon peach pecan maple pbcup coconut lavender orange banana keylime scarlet gingerbread'.split(' ').map(id=>[id,'audio/recipes/'+id+'.mp3']));
