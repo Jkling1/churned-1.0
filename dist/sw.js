@@ -1,7 +1,7 @@
 'use strict';
 /* Offline copy of Churned. VERSION is a fingerprint of every file below; run `node tools/stamp.mjs` after any change
    so phones that already have Churned pick up the new one. Paths are relative, so it works at a domain root or in a folder. */
-const VERSION='e493dd600c72';
+const VERSION='d2935a7084a3';
 const CACHE='churned-'+VERSION;
 const CORE=[
  'index.html','manifest.webmanifest',
@@ -10,7 +10,7 @@ const CORE=[
  'voice/elevenlabs.js','voice/resample.js',
  'fonts/fredoka.woff2','fonts/nunito.woff2',
  'img/storefront.webp','img/pint.webp','img/tub.webp','img/team.webp','img/trailer.webp','img/cart.webp','img/inside.webp','img/uniform.webp',
- 'icons/churned-icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png',
+ 'icons/churned-cone-180.png','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png',
  'christmas/index.html'
 ];
 /* Big optional files are kept only after she has used them once. */
